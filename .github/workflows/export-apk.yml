@@ -16,6 +16,8 @@ jobs:
       contents: write
       actions: read
     steps:
+      - uses: actions/checkout@v4
+
       - name: Download release artifacts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -28,4 +30,17 @@ jobs:
       - name: Publish blobs
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 .github/scripts/export_blobs.py
+        run: |
+          set +e
+          python3 .github/scripts/export_blobs.py 2>&1 | tee /tmp/pub.log
+          test "${PIPESTATUS[0]}" -eq 0
+
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          note=$(tail -n 30 /tmp/pub.log 2>/dev/null)
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" \
+            -f body="export-apk failure:"$'\n'"\`\`\`"$'\n'"$note"$'\n'"\`\`\`" > /dev/null
