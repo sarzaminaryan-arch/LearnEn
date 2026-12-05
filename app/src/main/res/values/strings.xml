@@ -153,6 +153,7 @@
     <string name="settings_daily_goal">Daily goal</string>
     <string name="settings_daily_goal_desc">Cards to review each day.</string>
     <string name="settings_tts_speed">Speech speed</string>
+    <string name="settings_tts_speed_desc">Choose 25% or 50% for slower, clearer listening. This affects both study and review cards.</string>
     <string name="settings_unlock_all">Unlock all parts</string>
     <string name="settings_unlock_all_desc">Skip the quiz requirement and open every part of every deck.</string>
     <string name="settings_section_online">Online features</string>
@@ -195,7 +196,7 @@
     <string name="import_no_cards">No usable sentences were found in this file.</string>
     <string name="import_machine_translated">Machine translation</string>
     <string name="import_translate_cta">Translate missing Persian with ML Kit</string>
-    <string name="import_translate_consent">Translation runs on your device. The matching language model (about 30 MB) is downloaded once, and only when you ask for it.</string>
+    <string name="import_translate_consent">Exact matches from the bundled catalogue are filled with prepared translations. The remaining sentences use ML Kit only if you tap this button; its model (about 30 MB) downloads only with your consent.</string>
     <string name="import_translate_running">Translating…</string>
     <string name="import_translate_done">%1$d cards translated</string>
     <string name="import_translate_failed">Translation could not be completed.</string>
@@ -212,6 +213,7 @@
     <string name="catalog_downloading">Downloading…</string>
     <string name="catalog_loading">Loading the catalogue…</string>
     <string name="catalog_offline_note">This build has no network access. Online features are available in the online build only.</string>
+    <string name="catalog_bundled_note">These decks are included with the app and can be installed without internet.</string>
 
     <!-- TTS -->
     <string name="tts_unavailable">English speech is not installed on this device.</string>

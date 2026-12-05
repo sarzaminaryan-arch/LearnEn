@@ -7,7 +7,7 @@
     <color name="brand_primary_container">#DCE7F7</color>
     <color name="brand_accent">#C88B00</color>
     <color name="brand_background_light">#F6F7F8</color>
-    <color name="brand_background_dark">#101419</color>
+    <color name="brand_background_dark">#071426</color>
     <color name="launcher_background">#3569B7</color>
     <color name="window_background">#F6F7F8</color>
 </resources>

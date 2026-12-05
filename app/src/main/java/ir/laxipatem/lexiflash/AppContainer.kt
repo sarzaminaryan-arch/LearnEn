@@ -7,6 +7,7 @@ import ir.laxipatem.lexiflash.data.repo.ReviewRepository
 import ir.laxipatem.lexiflash.data.repo.SettingsRepository
 import ir.laxipatem.lexiflash.data.repo.StatsRepository
 import ir.laxipatem.lexiflash.importer.ImportService
+import ir.laxipatem.lexiflash.platform.BundledCatalog
 import ir.laxipatem.lexiflash.platform.DeckExporter
 import ir.laxipatem.lexiflash.platform.OnlineFeatures
 import ir.laxipatem.lexiflash.platform.OnlineFeaturesFactory
@@ -44,6 +45,9 @@ class AppContainer(private val context: Context) {
     val importService: ImportService by lazy { ImportService() }
 
     val exporter: DeckExporter by lazy { DeckExporter(context) }
+
+    /** Curated catalog packaged with the app, available in every flavour. */
+    val bundledCatalog: BundledCatalog by lazy { BundledCatalog(context) }
 
     /**
      * The network/translation surface. Resolved through the flavour-specific

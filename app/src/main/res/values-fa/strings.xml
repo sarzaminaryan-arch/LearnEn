@@ -153,6 +153,7 @@
     <string name="settings_daily_goal">هدف روزانه</string>
     <string name="settings_daily_goal_desc">تعداد کارت برای مرور در هر روز.</string>
     <string name="settings_tts_speed">سرعت خواندن</string>
+    <string name="settings_tts_speed_desc">برای شنیدن آهسته‌تر، ۲۵٪ یا ۵۰٪ را بزنید. سرعت هر دو کارت مطالعه و مرور را تغییر می‌دهد.</string>
     <string name="settings_unlock_all">باز کردن همه‌ی بخش‌ها</string>
     <string name="settings_unlock_all_desc">نادیده گرفتن شرط کوییز و باز شدن همه‌ی بخش‌های همه‌ی دسته‌ها.</string>
     <string name="settings_section_online">قابلیت‌های آنلاین</string>
@@ -195,7 +196,7 @@
     <string name="import_no_cards">هیچ جمله‌ی قابل‌استفاده‌ای در این فایل پیدا نشد.</string>
     <string name="import_machine_translated">ترجمه‌ی ماشینی</string>
     <string name="import_translate_cta">ترجمه‌ی فارسیِ جامانده با ML Kit</string>
-    <string name="import_translate_consent">ترجمه روی دستگاه شما انجام می‌شود. مدل زبانی مربوط (حدود ۳۰ مگابایت) یک بار و فقط وقتی خودتان بخواهید دانلود می‌شود.</string>
+    <string name="import_translate_consent">جمله‌های دقیقِ موجود در کاتالوگ با ترجمهٔ آماده پر می‌شوند؛ باقی جمله‌ها فقط با زدن این دکمه و با ML Kit ترجمه می‌شوند. مدل (حدود ۳۰ مگابایت) فقط با اجازهٔ شما دانلود می‌شود.</string>
     <string name="import_translate_running">در حال ترجمه…</string>
     <string name="import_translate_done">%1$d کارت ترجمه شد</string>
     <string name="import_translate_failed">ترجمه کامل نشد.</string>
@@ -212,6 +213,7 @@
     <string name="catalog_downloading">در حال دانلود…</string>
     <string name="catalog_loading">در حال بارگیری کاتالوگ…</string>
     <string name="catalog_offline_note">این نسخه دسترسی شبکه ندارد. قابلیت‌های آنلاین فقط در نسخه‌ی آنلاین هست.</string>
+    <string name="catalog_bundled_note">این دسته‌ها همراه برنامه هستند و بدون اینترنت هم نصب می‌شوند.</string>
 
     <!-- TTS -->
     <string name="tts_unavailable">صدای انگلیسی روی این دستگاه نصب نیست.</string>

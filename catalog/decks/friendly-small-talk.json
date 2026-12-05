@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "title": "Friendly small talk",
+  "source_lang": "en",
+  "target_lang": "fa",
+  "license": "Apache-2.0",
+  "parts": [
+    {
+      "index": 1,
+      "cards": [
+        {
+          "id": "fri-001",
+          "english": "Have you been here before?",
+          "persian": "قبلاً اینجا آمده‌ای؟",
+          "vocab": [
+            {
+              "word": "before",
+              "meaning": "قبلاً"
+            }
+          ],
+          "difficulty": 0.108,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "fri-002",
+          "english": "How do you know the host?",
+          "persian": "میزبان را از کجا می‌شناسی؟",
+          "vocab": [
+            {
+              "word": "host",
+              "meaning": "میزبان"
+            }
+          ],
+          "difficulty": 0.116,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "fri-003",
+          "english": "What do you like to do in your free time?",
+          "persian": "در اوقات فراغت دوست داری چه کار کنی؟",
+          "vocab": [
+            {
+              "word": "free time",
+              "meaning": "اوقات فراغت"
+            }
+          ],
+          "difficulty": 0.124,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "fri-004",
+          "english": "I have been learning English for a few months.",
+          "persian": "چند ماه است که دارم انگلیسی یاد می‌گیرم.",
+          "vocab": [
+            {
+              "word": "learning",
+              "meaning": "یاد گرفتن"
+            },
+            {
+              "word": "months",
+              "meaning": "ماه‌ها"
+            }
+          ],
+          "difficulty": 0.132,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "fri-005",
+          "english": "That sounds interesting. How did you get started?",
+          "persian": "جالب به نظر می‌رسد. چطور شروع کردی؟",
+          "vocab": [
+            {
+              "word": "interesting",
+              "meaning": "جالب"
+            },
+            {
+              "word": "started",
+              "meaning": "شروع کردن"
+            }
+          ],
+          "difficulty": 0.14,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "cards": [
+        {
+          "id": "fri-006",
+          "english": "I have not tried that yet, but I would like to.",
+          "persian": "هنوز آن را امتحان نکرده‌ام، اما دوست دارم امتحانش کنم.",
+          "vocab": [
+            {
+              "word": "tried",
+              "meaning": "امتحان کردن"
+            },
+            {
+              "word": "yet",
+              "meaning": "هنوز"
+            }
+          ],
+          "difficulty": 0.148,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "fri-007",
+          "english": "The weather has been lovely this week.",
+          "persian": "این هفته هوا خیلی خوب بوده است.",
+          "vocab": [
+            {
+              "word": "weather",
+              "meaning": "آب‌وهوا"
+            },
+            {
+              "word": "lovely",
+              "meaning": "دلپذیر؛ دوست‌داشتنی"
+            }
+          ],
+          "difficulty": 0.156,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "fri-008",
+          "english": "Do you have any plans for the weekend?",
+          "persian": "برای آخر هفته برنامه‌ای داری؟",
+          "vocab": [
+            {
+              "word": "plans",
+              "meaning": "برنامه‌ها"
+            },
+            {
+              "word": "weekend",
+              "meaning": "آخر هفته"
+            }
+          ],
+          "difficulty": 0.164,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "fri-009",
+          "english": "I am new to the neighborhood.",
+          "persian": "تازه به این محله آمده‌ام.",
+          "vocab": [
+            {
+              "word": "neighborhood",
+              "meaning": "محله"
+            }
+          ],
+          "difficulty": 0.172,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "fri-010",
+          "english": "Could you recommend a good place nearby?",
+          "persian": "می‌توانی جای خوبی در همین نزدیکی پیشنهاد کنی؟",
+          "vocab": [
+            {
+              "word": "nearby",
+              "meaning": "در نزدیکی"
+            },
+            {
+              "word": "recommend",
+              "meaning": "پیشنهاد کردن"
+            }
+          ],
+          "difficulty": 0.18,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cards": [
+        {
+          "id": "fri-011",
+          "english": "It was nice talking with you.",
+          "persian": "از صحبت با تو خوشحال شدم.",
+          "vocab": [
+            {
+              "word": "nice",
+              "meaning": "خوب؛ دلپذیر"
+            },
+            {
+              "word": "talking",
+              "meaning": "صحبت کردن"
+            }
+          ],
+          "difficulty": 0.188,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "fri-012",
+          "english": "I should get going, but let us keep in touch.",
+          "persian": "باید کم‌کم بروم، اما در تماس بمانیم.",
+          "vocab": [
+            {
+              "word": "get going",
+              "meaning": "راه افتادن؛ رفتن"
+            },
+            {
+              "word": "touch",
+              "meaning": "تماس"
+            }
+          ],
+          "difficulty": 0.196,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        },
+        {
+          "id": "fri-013",
+          "english": "Would you like to join us for lunch sometime?",
+          "persian": "دوست داری یک وقت برای ناهار به ما ملحق شوی؟",
+          "vocab": [
+            {
+              "word": "join",
+              "meaning": "ملحق شدن"
+            }
+          ],
+          "difficulty": 0.204,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "fri-014",
+          "english": "Sorry, I did not catch your name.",
+          "persian": "ببخشید، اسمتان را متوجه نشدم.",
+          "vocab": [
+            {
+              "word": "catch",
+              "meaning": "گرفتن؛ متوجه شدن"
+            }
+          ],
+          "difficulty": 0.212,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "fri-015",
+          "english": "I hope you enjoy the rest of your evening.",
+          "persian": "امیدوارم از باقیِ شبتان لذت ببرید.",
+          "vocab": [
+            {
+              "word": "enjoy",
+              "meaning": "لذت بردن"
+            },
+            {
+              "word": "rest",
+              "meaning": "باقی؛ استراحت"
+            }
+          ],
+          "difficulty": 0.22,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    }
+  ]
+}

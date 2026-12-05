@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "title": "Health and the pharmacy",
+  "source_lang": "en",
+  "target_lang": "fa",
+  "license": "Apache-2.0",
+  "parts": [
+    {
+      "index": 1,
+      "cards": [
+        {
+          "id": "hea-001",
+          "english": "I have had a headache since this morning.",
+          "persian": "از صبح سردرد داشته‌ام.",
+          "vocab": [
+            {
+              "word": "headache",
+              "meaning": "سردرد"
+            },
+            {
+              "word": "since",
+              "meaning": "از؛ از زمانی که"
+            }
+          ],
+          "difficulty": 0.108,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "hea-002",
+          "english": "My throat hurts when I swallow.",
+          "persian": "وقتی قورت می‌دهم، گلویم درد می‌کند.",
+          "vocab": [
+            {
+              "word": "throat",
+              "meaning": "گلو"
+            },
+            {
+              "word": "swallow",
+              "meaning": "قورت دادن"
+            }
+          ],
+          "difficulty": 0.116,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "hea-003",
+          "english": "Do I need an appointment to see a doctor?",
+          "persian": "برای دیدن پزشک باید وقت بگیرم؟",
+          "vocab": [
+            {
+              "word": "appointment",
+              "meaning": "قرار ملاقات؛ وقت قبلی"
+            }
+          ],
+          "difficulty": 0.124,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "hea-004",
+          "english": "I am allergic to penicillin.",
+          "persian": "به پنی‌سیلین حساسیت دارم.",
+          "vocab": [
+            {
+              "word": "allergic",
+              "meaning": "حساسیت‌دار"
+            },
+            {
+              "word": "penicillin",
+              "meaning": "پنی‌سیلین"
+            }
+          ],
+          "difficulty": 0.132,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "hea-005",
+          "english": "How often should I take this medicine?",
+          "persian": "این دارو را هر چند وقت یک بار باید مصرف کنم؟",
+          "vocab": [
+            {
+              "word": "medicine",
+              "meaning": "دارو"
+            },
+            {
+              "word": "often",
+              "meaning": "اغلب؛ چند وقت یک‌بار"
+            }
+          ],
+          "difficulty": 0.14,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "cards": [
+        {
+          "id": "hea-006",
+          "english": "Should I take it with food?",
+          "persian": "باید آن را همراه غذا مصرف کنم؟",
+          "vocab": [
+            {
+              "word": "food",
+              "meaning": "غذا"
+            }
+          ],
+          "difficulty": 0.148,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "hea-007",
+          "english": "I need something for a dry cough.",
+          "persian": "برای سرفهٔ خشک چیزی لازم دارم.",
+          "vocab": [
+            {
+              "word": "cough",
+              "meaning": "سرفه"
+            }
+          ],
+          "difficulty": 0.156,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "hea-008",
+          "english": "The pain gets worse at night.",
+          "persian": "درد شب‌ها بدتر می‌شود.",
+          "vocab": [
+            {
+              "word": "pain",
+              "meaning": "درد"
+            },
+            {
+              "word": "worse",
+              "meaning": "بدتر"
+            }
+          ],
+          "difficulty": 0.164,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "hea-009",
+          "english": "Please call an ambulance; he is having trouble breathing.",
+          "persian": "لطفاً آمبولانس خبر کنید؛ او برای نفس کشیدن مشکل دارد.",
+          "vocab": [
+            {
+              "word": "ambulance",
+              "meaning": "آمبولانس"
+            },
+            {
+              "word": "breathing",
+              "meaning": "نفس کشیدن"
+            }
+          ],
+          "difficulty": 0.172,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "hea-010",
+          "english": "Could you write down the instructions for me?",
+          "persian": "ممکن است دستورالعمل‌ها را برایم بنویسید؟",
+          "vocab": [
+            {
+              "word": "instructions",
+              "meaning": "دستورالعمل‌ها"
+            }
+          ],
+          "difficulty": 0.18,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cards": [
+        {
+          "id": "hea-011",
+          "english": "This prescription expires next month.",
+          "persian": "این نسخه ماه آینده اعتبارش تمام می‌شود.",
+          "vocab": [
+            {
+              "word": "prescription",
+              "meaning": "نسخهٔ پزشک"
+            },
+            {
+              "word": "expires",
+              "meaning": "منقضی شدن"
+            }
+          ],
+          "difficulty": 0.188,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        },
+        {
+          "id": "hea-012",
+          "english": "I feel much better after resting.",
+          "persian": "بعد از استراحت خیلی بهترم.",
+          "vocab": [
+            {
+              "word": "resting",
+              "meaning": "استراحت کردن"
+            }
+          ],
+          "difficulty": 0.196,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "hea-013",
+          "english": "Where is the nearest pharmacy?",
+          "persian": "نزدیک‌ترین داروخانه کجاست؟",
+          "vocab": [
+            {
+              "word": "nearest",
+              "meaning": "نزدیک‌ترین"
+            },
+            {
+              "word": "pharmacy",
+              "meaning": "داروخانه"
+            }
+          ],
+          "difficulty": 0.204,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "hea-014",
+          "english": "Is there a smaller dose for children?",
+          "persian": "دوز کمتری برای کودکان وجود دارد؟",
+          "vocab": [
+            {
+              "word": "dose",
+              "meaning": "دوز؛ مقدار دارو"
+            },
+            {
+              "word": "children",
+              "meaning": "کودکان"
+            }
+          ],
+          "difficulty": 0.212,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        },
+        {
+          "id": "hea-015",
+          "english": "I would like to speak with the pharmacist.",
+          "persian": "می‌خواهم با داروساز صحبت کنم.",
+          "vocab": [
+            {
+              "word": "pharmacist",
+              "meaning": "داروساز"
+            }
+          ],
+          "difficulty": 0.22,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    }
+  ]
+}

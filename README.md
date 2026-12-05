@@ -1,8 +1,8 @@
 # LexiFlash Persian · فلش‌لکس
 
 English → Persian sentence flashcards, quizzes and FSRS-5 spaced review for Android.
-Offline by default, with an optional build that adds a deck catalogue and on-device
-machine translation.
+Offline by default, with curated decks bundled in both flavours; the online build adds
+remote catalogue updates and opt-in on-device machine translation.
 
 **[English](#english) · [فارسی](#فارسی)**
 
@@ -32,7 +32,7 @@ no advertising, no analytics and nothing to subscribe to.
 | **Import** | Bring your own material: `.srt`, `.vtt`, `.ass`, `.txt`, `.csv` or `deck.json`, through the system file picker. Bilingual subtitle files are paired by timestamp. |
 | **Export** | Any deck can be written back out as `deck.json` and shared, so nothing is trapped in the app. |
 | **Two languages** | Persian by default, English optional. Full RTL layout in Persian. |
-| **Two flavours** | `offline` has no network permission at all. `online` adds a catalogue and ML Kit translation. |
+| **Two flavours** | `offline` includes the bundled catalogue and has no network permission. `online` adds remote catalogue updates and ML Kit translation. |
 
 ### Screens
 
@@ -153,7 +153,7 @@ ISO-8859-1.
 |---|---|---|
 | Application id | `ir.laxipatem.lexiflash` | `ir.laxipatem.lexiflash.online` |
 | `INTERNET` permission | **absent** | present |
-| Deck catalogue | — | yes, button-initiated |
+| Deck catalogue | bundled decks, install offline | bundled + remote catalogue |
 | Machine translation | — | ML Kit, on device, opt-in |
 | Everything else | identical | identical |
 
@@ -175,7 +175,9 @@ Bundled sentences come from **[Tatoeba](https://tatoeba.org)** under
 `docs/CREDITS.csv`. No subtitle, transcript or film dialogue is used.
 
 The sample deck is 30 sentence pairs written for this project and licensed
-Apache 2.0.
+Apache 2.0. The downloadable catalogue also includes original, contributor-written
+English–Persian phrase decks (café, work, health, travel and small talk), released
+under Apache 2.0 with keyword meanings on each card's answer side.
 
 *Not affiliated with TED, Interstellar or any rights holder.*
 
@@ -216,7 +218,7 @@ Apache 2.0.
 | **ورود محتوا** | فایل خودتان را بیاورید: `.srt`، `.vtt`، `.ass`، `.txt`، `.csv` یا `deck.json` از طریق انتخابگر فایل سیستم. |
 | **خروجی** | هر دسته می‌تواند به‌صورت `deck.json` ذخیره و به اشتراک گذاشته شود. |
 | **دو زبان** | فارسی به‌صورت پیش‌فرض و انگلیسی به‌صورت انتخابی. راست‌به‌چپ کامل. |
-| **دو نسخه** | نسخه‌ی `offline` هیچ دسترسی اینترنتی ندارد. نسخه‌ی `online` فهرست دسته‌ها و ترجمه‌ی ماشینی افزوده را دارد. |
+| **دو نسخه** | نسخه‌ی `offline` فهرست دسته‌های همراه برنامه را دارد و به شبکه دسترسی ندارد. نسخه‌ی `online` به‌روزرسانی کاتالوگ و ترجمه‌ی ماشینی روی دستگاه را هم اضافه می‌کند. |
 
 ### ساخت از روی کد
 
@@ -271,6 +273,9 @@ python -m pytest tools -q
 
 جمله‌های همراه برنامه از **[Tatoeba](https://tatoeba.org)** و زیر پروانه‌ی
 **CC BY 2.0 FR** (و بخشی **CC0 1.0**) هستند. اعتبار هر جمله در `docs/CREDITS.csv`
-آمده است. هیچ زیرنویس، رونوشت فیلم یا گفتار سریالی استفاده نشده است.
+آمده است. هیچ زیرنویس، رونوشت فیلم یا گفتار سریالی استفاده نشده است. کاتالوگ آنلاین
+همچنین دسته‌های مکالمه‌ی اصیل نوشته‌شده برای برنامه را دارد (کافه، محل کار، سلامت،
+سفر و گفت‌وگوی روزمره)؛ این جمله‌ها با پروانه‌ی Apache 2.0 و معنی فارسی واژه‌های کلیدی
+منتشر شده‌اند.
 
 *هیچ وابستگی به TED، اینتراستلار یا هیچ دارنده‌ی حقوق دیگری وجود ندارد.*

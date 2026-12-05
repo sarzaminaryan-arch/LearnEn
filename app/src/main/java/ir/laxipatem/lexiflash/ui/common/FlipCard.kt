@@ -3,6 +3,7 @@ package ir.laxipatem.lexiflash.ui.common
 import android.provider.Settings
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,9 +26,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import ir.laxipatem.lexiflash.R
 import ir.laxipatem.lexiflash.ui.theme.FlashcardSentenceStyle
 import ir.laxipatem.lexiflash.ui.theme.FlashcardTranslationStyle
@@ -78,7 +84,8 @@ fun FlipCard(
             .clickable(onClick = onFlip)
             .semantics { contentDescription = label },
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
     ) {
         Box(
             modifier = Modifier
@@ -163,6 +170,8 @@ fun CardBack(
         }
 
         if (vocab.isNotEmpty()) {
+            val keywordColor = MaterialTheme.colorScheme.tertiary
+            val meaningColor = MaterialTheme.colorScheme.onSurfaceVariant
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = stringResource(R.string.study_section_vocab),
@@ -171,7 +180,24 @@ fun CardBack(
                 )
                 vocab.forEach { (word, meaning) ->
                     Text(
-                        text = if (meaning.isNullOrBlank()) word else "$word — $meaning",
+                        text = buildAnnotatedString {
+                            withStyle(
+                                SpanStyle(
+                                    color = keywordColor,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            ) { append(word) }
+                            if (!meaning.isNullOrBlank()) {
+                                append("  —  ")
+                                withStyle(
+                                    SpanStyle(
+                                        color = meaningColor,
+                                        fontSize = 14.sp
+                                    )
+                                ) { append(meaning) }
+                            }
+                        },
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }

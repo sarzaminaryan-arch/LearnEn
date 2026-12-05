@@ -33,11 +33,21 @@ verbatim apart from trimming surrounding whitespace. Persian translations are th
 human translations contributed to Tatoeba; **no machine-translated text is used in
 the bundled deck**.
 
+### Downloadable catalogue decks
+
+The conversation, market, café, workplace, health, travel and small-talk decks in
+`catalog/decks/` are original educational material written for this project, paired
+with Persian translations and word-level glosses. They are released under
+**Apache-2.0**. Per-card records are listed in
+`docs/CREDITS.csv`. These are not copied from films, TV, talks or third-party
+course books.
+
 ### What is *not* bundled
 
 No subtitle file, film dialogue, television transcript, TED talk transcript,
 lyrics, book excerpt or other copyrighted text is downloaded, scraped, stored or
-distributed by this project or by its tooling.
+distributed by this project or by its tooling. Learners may import files they
+already have for personal study; the app does not include or redistribute them.
 
 ---
 

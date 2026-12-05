@@ -28,11 +28,11 @@ enum class AppLanguage(val tag: String) { PERSIAN("fa"), ENGLISH("en") }
  */
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val dynamicColor: Boolean = true,
+    val dynamicColor: Boolean = false,
     val language: AppLanguage = AppLanguage.PERSIAN,
     val persianDigits: Boolean = false,
     val dailyGoal: Int = DEFAULT_DAILY_GOAL,
-    val ttsSpeed: Float = 1.0f,
+    val ttsSpeed: Float = 0.5f,
     val unlockAllParts: Boolean = false,
     val catalogUrl: String = CatalogDefaults.DEFAULT_CATALOG_URL,
     val importDisclaimerAccepted: Boolean = false,
@@ -42,7 +42,9 @@ data class UserSettings(
         const val DEFAULT_DAILY_GOAL = 20
         const val MIN_DAILY_GOAL = 5
         const val MAX_DAILY_GOAL = 200
-        const val MIN_TTS_SPEED = 0.5f
+        // Speech-rate settings below Android's old 0.5x floor are useful for
+        // language learners and are supported by the platform TTS API.
+        const val MIN_TTS_SPEED = 0.25f
         const val MAX_TTS_SPEED = 1.5f
     }
 }
@@ -85,7 +87,7 @@ class SettingsRepository(private val context: Context) {
                 themeMode = preferences[Keys.THEME]?.let { raw ->
                     ThemeMode.entries.firstOrNull { it.name == raw }
                 } ?: ThemeMode.SYSTEM,
-                dynamicColor = preferences[Keys.DYNAMIC_COLOR] ?: true,
+                dynamicColor = preferences[Keys.DYNAMIC_COLOR] ?: false,
                 language = preferences[Keys.LANGUAGE]?.let { raw ->
                     AppLanguage.entries.firstOrNull { it.tag == raw }
                 } ?: AppLanguage.PERSIAN,

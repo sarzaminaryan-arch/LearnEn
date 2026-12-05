@@ -10,8 +10,10 @@ credit. docs/CREDITS.csv records that.
 import json
 import pathlib
 
-OUT = pathlib.Path("catalog/decks")
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = REPO_ROOT / "catalog" / "decks"
 OUT.mkdir(parents=True, exist_ok=True)
+VOCABULARY_FA = json.loads((REPO_ROOT / "catalog" / "vocabulary-fa.json").read_text(encoding="utf-8"))
 
 
 def deck(title, parts, prefix, difficulty_base=0.08):
@@ -28,7 +30,11 @@ def deck(title, parts, prefix, difficulty_base=0.08):
                     "id": f"{prefix}-{seen:03d}",
                     "english": en,
                     "persian": fa,
-                    "vocab": [{"word": w} for w in vocab],
+                    "vocab": [
+                        {"word": w, "meaning": VOCABULARY_FA[w]}
+                        if w in VOCABULARY_FA else {"word": w}
+                        for w in vocab
+                    ],
                     "difficulty": round(
                         min(0.95, difficulty_base + (seen / total) * 0.5), 2
                     ),
@@ -44,7 +50,7 @@ def deck(title, parts, prefix, difficulty_base=0.08):
         "title": title,
         "source_lang": "en",
         "target_lang": "fa",
-        "license": "CC BY 4.0",
+        "license": "Apache-2.0",
         "parts": out_parts,
     }
 

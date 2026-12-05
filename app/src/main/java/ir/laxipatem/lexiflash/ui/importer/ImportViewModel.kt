@@ -89,15 +89,16 @@ class ImportViewModel(
                 container.importService.importSingleFile(bytes, fileName, fallbackTitle = fileName)
                     .getOrThrow()
             }.onSuccess { result ->
-                Log.d("LexiImport", "enter preview single cards=${result.cards.size} format=${result.detectedFormat}")
+                val preparedCards = applyPreparedTranslations(result.cards)
+                Log.d("LexiImport", "enter preview single cards=${preparedCards.size} format=${result.detectedFormat}")
                 _uiState.update {
                     it.copy(
                         isWorking = false,
                         step = ImportStep.PREVIEW,
                         deckTitle = result.deckTitle,
-                        cards = result.cards,
+                        cards = preparedCards,
                         detectedFormat = result.detectedFormat,
-                        requestedParts = defaultPartsFor(result.cards.size)
+                        requestedParts = defaultPartsFor(preparedCards.size)
                     )
                 }
             }.onFailure { error ->
@@ -124,15 +125,16 @@ class ImportViewModel(
                     fallbackTitle = englishName
                 ).getOrThrow()
             }.onSuccess { result ->
-                Log.d("LexiImport", "enter preview bilingual cards=${result.cards.size} paired=${result.pairedCount} pending=${result.pendingCount}")
+                val preparedCards = applyPreparedTranslations(result.cards)
+                Log.d("LexiImport", "enter preview bilingual cards=${preparedCards.size} paired=${result.pairedCount} pending=${preparedCards.count { it.pendingTranslation }}")
                 _uiState.update {
                     it.copy(
                         isWorking = false,
                         step = ImportStep.PREVIEW,
                         deckTitle = result.deckTitle,
-                        cards = result.cards,
+                        cards = preparedCards,
                         detectedFormat = "pair",
-                        requestedParts = defaultPartsFor(result.cards.size)
+                        requestedParts = defaultPartsFor(preparedCards.size)
                     )
                 }
             }.onFailure { error ->
@@ -219,6 +221,21 @@ class ImportViewModel(
                 }
             }
         }
+    }
+
+    /**
+     * Fill only exact matches from the authored, bundled phrase collection.
+     * Unmatched captions remain pending; no approximate translation is passed
+     * off as an edited or trusted sentence.
+     */
+    private fun applyPreparedTranslations(
+        cards: List<ImportService.DraftCard>
+    ): List<ImportService.DraftCard> = cards.map { card ->
+        if (!card.pendingTranslation || !card.persian.isNullOrBlank()) return@map card
+        val translation = container.bundledCatalog.translationFor(card.english)
+            ?.takeIf { it.isNotBlank() }
+            ?: return@map card
+        card.copy(persian = translation, pendingTranslation = false, machineTranslated = false)
     }
 
     /** Writes the draft deck to the database. */

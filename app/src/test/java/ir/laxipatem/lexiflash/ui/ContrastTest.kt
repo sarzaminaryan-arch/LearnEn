@@ -24,28 +24,28 @@ class ContrastTest {
     private object Palette {
         const val PRIMARY = 0xA85C10
         const val PRIMARY_CONTAINER_LIGHT = 0xFBEAD2
-        const val PRIMARY_CONTAINER_DARK = 0x4A2A05
+        const val PRIMARY_CONTAINER_DARK = 0x143B67
         const val ACCENT = 0xA8503C
         const val ACCENT_INK = 0x8A3B29
         const val ACCENT_CONTAINER_LIGHT = 0xFAE3DC
-        const val ACCENT_CONTAINER_DARK = 0x4A1F16
+        const val ACCENT_CONTAINER_DARK = 0x173B5F
         const val BACKGROUND_LIGHT = 0xF4E4CB
         const val SURFACE_LIGHT = 0xFFFBF5
         const val SURFACE_RAISED_LIGHT = 0xFFF3E0
         const val SURFACE_EDGE_LIGHT = 0xEDD7B5
         const val INK_LIGHT = 0x3B2A1A
         const val MUTED_LIGHT = 0x6E5A47
-        const val BACKGROUND_DARK = 0x1A1310
-        const val SURFACE_DARK = 0x251B15
-        const val INK_DARK = 0xF2E6D8
-        const val MUTED_DARK = 0xBDA893
+        const val BACKGROUND_DARK = 0x071426
+        const val SURFACE_DARK = 0x0D1E33
+        const val INK_DARK = 0xF4F8FF
+        const val MUTED_DARK = 0xB9CBE2
         const val ERROR_LIGHT = 0xB3261E
         const val ERROR_DARK = 0xF2B8B5
         const val ON_ERROR_LIGHT = 0xFFFFFF
         const val ON_ERROR_DARK = 0x601410
         const val SUCCESS_LIGHT = 0x1B6E3C
         const val SUCCESS_DARK = 0x7ED6A1
-        const val RAISED_DARK = 0x3A2A1D
+        const val RAISED_DARK = 0x17304D
     }
 
     private fun channel(value: Int): Double {

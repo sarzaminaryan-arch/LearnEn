@@ -32,7 +32,7 @@ object BrandColors {
     val PrimaryBottom = Color(0xFF8A4A08)
 
     val PrimaryContainerLight = Color(0xFFFBEAD2)
-    val PrimaryContainerDark = Color(0xFF4A2A05)
+    val PrimaryContainerDark = Color(0xFF143B67)
 
     /**
      * Warm clay used for highlights and the "machine translation" label.
@@ -46,7 +46,7 @@ object BrandColors {
     /** Darker clay that is safe for body-sized text on light surfaces. */
     val AccentInk = Color(0xFF8A3B29)
     val AccentContainerLight = Color(0xFFFAE3DC)
-    val AccentContainerDark = Color(0xFF4A1F16)
+    val AccentContainerDark = Color(0xFF173B5F)
 
     /**
      * A warm sand background rather than the usual near-white.
@@ -69,17 +69,16 @@ object BrandColors {
     val MutedLight = Color(0xFF6E5A47)
 
     /**
-     * Dark mode keeps the warmth instead of going blue-grey: espresso brown
-     * surfaces with amber highlights, so the app does not change character
-     * between light and dark.
+     * Dark mode switches to deep navy surfaces with crisp white text and cool
+     * blue highlights for strong hierarchy during long study sessions.
      */
-    val BackgroundDark = Color(0xFF1A1310)
-    val SurfaceDark = Color(0xFF251B15)
-    val SurfaceRaisedDark = Color(0xFF3A2A1D)
-    val SurfaceEdgeDark = Color(0xFF120D0A)
+    val BackgroundDark = Color(0xFF071426)
+    val SurfaceDark = Color(0xFF0D1E33)
+    val SurfaceRaisedDark = Color(0xFF17304D)
+    val SurfaceEdgeDark = Color(0xFF030A13)
 
-    val InkDark = Color(0xFFF2E6D8)
-    val MutedDark = Color(0xFFBDA893)
+    val InkDark = Color(0xFFF4F8FF)
+    val MutedDark = Color(0xFFB9CBE2)
 
     val ErrorLight = Color(0xFFB3261E)
     val ErrorDark = Color(0xFFF2B8B5)
@@ -91,5 +90,5 @@ object BrandColors {
 
     /** Colour of the soft drop shadow under a raised surface. */
     val ShadowLight = Color(0xFF8A6A3F)
-    val ShadowDark = Color(0xFF000000)
+    val ShadowDark = Color(0xFF00050C)
 }

@@ -21,6 +21,41 @@
       "description": "Directions, transport and asking the way. Forty sentences with the vocabulary that repeats most often.",
       "url": "https://raw.githubusercontent.com/sarzaminaryan-arch/LearnEn/main/catalog/decks/getting-around.json",
       "card_count": 40
+    },
+    {
+      "id": "at-a-cafe",
+      "title": "At a café",
+      "description": "Ordering drinks, food and paying politely. Original A1–A2 dialogue cards.",
+      "url": "https://raw.githubusercontent.com/sarzaminaryan-arch/LearnEn/main/catalog/decks/at-a-cafe.json",
+      "card_count": 15
+    },
+    {
+      "id": "work-and-meetings",
+      "title": "Work and meetings",
+      "description": "Clear, polite phrases for meetings, teamwork and everyday office conversation. Original A2–B1 cards.",
+      "url": "https://raw.githubusercontent.com/sarzaminaryan-arch/LearnEn/main/catalog/decks/work-and-meetings.json",
+      "card_count": 15
+    },
+    {
+      "id": "health-and-pharmacy",
+      "title": "Health and the pharmacy",
+      "description": "Useful, simple phrases for describing symptoms and asking for help. Original A2 cards.",
+      "url": "https://raw.githubusercontent.com/sarzaminaryan-arch/LearnEn/main/catalog/decks/health-and-pharmacy.json",
+      "card_count": 15
+    },
+    {
+      "id": "travel-and-hotel",
+      "title": "Travel and the hotel",
+      "description": "Polite phrases for check-in, luggage, transport and travel problems. Original A1–A2 cards.",
+      "url": "https://raw.githubusercontent.com/sarzaminaryan-arch/LearnEn/main/catalog/decks/travel-and-hotel.json",
+      "card_count": 15
+    },
+    {
+      "id": "friendly-small-talk",
+      "title": "Friendly small talk",
+      "description": "Natural ways to greet people, keep a conversation going and say goodbye. Original A1–A2 cards.",
+      "url": "https://raw.githubusercontent.com/sarzaminaryan-arch/LearnEn/main/catalog/decks/friendly-small-talk.json",
+      "card_count": 15
     }
   ]
 }

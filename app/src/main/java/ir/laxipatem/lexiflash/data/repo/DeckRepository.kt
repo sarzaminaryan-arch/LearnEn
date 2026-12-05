@@ -210,7 +210,7 @@ class DeckRepository(
                             english = card.english,
                             persian = card.persian,
                             ipa = null,
-                            vocabJson = "[]",
+                            vocabJson = Converters.encodeVocab(card.vocab),
                             note = if (card.machineTranslated) MACHINE_TRANSLATED_NOTE else null,
                             difficulty = null,
                             reviewed = !card.machineTranslated && card.persian != null,
@@ -225,7 +225,7 @@ class DeckRepository(
             }
         }
 
-    /** Saves a deck parsed from downloaded or user-supplied deck.json text. */
+    /** Saves a deck parsed from user-supplied deck.json text as a new copy. */
     suspend fun saveDeckFromJson(jsonText: String): Result<Long> = withContext(ioDispatcher) {
         runCatching {
             val deck = DeckJsonCodec.parse(jsonText)
@@ -235,6 +235,25 @@ class DeckRepository(
                 ?: throw IOException("The downloaded deck could not be stored.")
         }
     }
+
+    /**
+     * Installs or refreshes a catalogue deck under a stable key. Re-downloading
+     * the same item updates its cards in place rather than duplicating the deck
+     * or moving card IDs out from under a learner's existing review history.
+     */
+    suspend fun saveCatalogDeck(catalogId: String, jsonText: String): Result<Long> =
+        withContext(ioDispatcher) {
+            runCatching {
+                require(catalogId.matches(Regex("[A-Za-z0-9._-]{1,128}"))) {
+                    "The catalogue entry id is invalid."
+                }
+                val deck = DeckJsonCodec.parse(jsonText)
+                val key = "catalog-$catalogId"
+                writeDeck(key = key, deck = deck, isCore = false, preserveProgress = true)
+                deckDao.deckByKey(key)?.id
+                    ?: throw IOException("The catalogue deck could not be stored.")
+            }
+        }
 
     suspend fun deleteDeck(deckId: Long) = withContext(ioDispatcher) { deckDao.deleteDeck(deckId) }
 
