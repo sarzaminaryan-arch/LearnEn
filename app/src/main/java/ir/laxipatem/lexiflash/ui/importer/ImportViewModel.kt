@@ -6,6 +6,8 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ir.laxipatem.lexiflash.AppContainer
+import ir.laxipatem.lexiflash.data.model.DeckJson
+import ir.laxipatem.lexiflash.data.model.DeckJsonCodec
 import ir.laxipatem.lexiflash.importer.DraftDeck
 import ir.laxipatem.lexiflash.importer.ImportService
 import ir.laxipatem.lexiflash.importer.PartSplitter
@@ -29,6 +31,7 @@ data class ImportUiState(
     val errorMessage: String? = null,
     val deckTitle: String = "",
     val cards: List<ImportService.DraftCard> = emptyList(),
+    val sourceDeck: DeckJson? = null,
     val requestedParts: Int = DEFAULT_PARTS,
     val detectedFormat: String = "",
     val isSaved: Boolean = false,
@@ -97,8 +100,10 @@ class ImportViewModel(
                         step = ImportStep.PREVIEW,
                         deckTitle = result.deckTitle,
                         cards = preparedCards,
+                        sourceDeck = result.sourceDeck,
                         detectedFormat = result.detectedFormat,
-                        requestedParts = defaultPartsFor(preparedCards.size)
+                        requestedParts = result.sourceDeck?.parts?.size
+                            ?: defaultPartsFor(preparedCards.size)
                     )
                 }
             }.onFailure { error ->
@@ -254,7 +259,36 @@ class ImportViewModel(
             )
             Log.d("LexiImport", "Room save starting cards=${draft.cardCount} parts=${draft.partCount}")
             runCatching {
-                container.decks.saveImportedDeck(draft, state.partCount)
+                val original = state.sourceDeck
+                if (original == null) {
+                    container.decks.saveImportedDeck(draft, state.partCount)
+                } else {
+                    val draftsById = state.cards.mapNotNull { card ->
+                        card.sourceCardId?.let { it to card }
+                    }.toMap()
+                    val preservedParts = original.parts.mapNotNull { part ->
+                        val retainedCards = part.cards.mapNotNull { originalCard ->
+                            val edited = draftsById[originalCard.id] ?: return@mapNotNull null
+                            originalCard.copy(
+                                persian = edited.persian,
+                                vocab = edited.vocab,
+                                startMs = edited.startMs,
+                                reviewed = when {
+                                    edited.machineTranslated || edited.persian.isNullOrBlank() -> false
+                                    edited.persian == originalCard.persian -> originalCard.reviewed
+                                    else -> true
+                                }
+                            )
+                        }
+                        retainedCards.takeIf { it.isNotEmpty() }?.let { part.copy(cards = it) }
+                    }.mapIndexed { index, part -> part.copy(index = index + 1) }
+                    require(preservedParts.isNotEmpty()) { "Keep at least one card to import this deck." }
+                    val updated = original.copy(
+                        title = state.deckTitle.ifBlank { original.title },
+                        parts = preservedParts
+                    )
+                    container.decks.saveDeckFromJson(DeckJsonCodec.encode(updated)).getOrThrow()
+                }
             }.onSuccess {
                 Log.d("LexiImport", "Room save finished successfully")
                 _uiState.update { it.copy(isWorking = false, isSaved = true) }

@@ -14,7 +14,9 @@ data class DeckJson(
     val targetLang: String,
     val license: String,
     val parts: List<DeckPartJson>,
-    val topics: List<DeckTopicJson> = emptyList()
+    val topics: List<DeckTopicJson> = emptyList(),
+    /** Monotonic content revision, separate from the JSON schema version. */
+    val contentVersion: Int = version
 ) {
     val cardCount: Int get() = parts.sumOf { it.cards.size }
 
@@ -104,6 +106,13 @@ object DeckJsonCodec {
                 "This deck was written for schema version $version, but this app only supports up to " +
                     "version ${DeckSchema.CURRENT_VERSION}. Please update the app."
             )
+        }
+        val contentVersion = root["content_version"]?.asIntOrNull()
+            ?: if (root["content_version"] == null) version else throw DeckValidationException(
+                "Field \"content_version\" must be a positive integer."
+            )
+        if (contentVersion <= 0) {
+            throw DeckValidationException("Field \"content_version\" must be a positive integer.")
         }
 
         val title = root.string("title")?.trim()
@@ -209,7 +218,8 @@ object DeckJsonCodec {
             targetLang = targetLang,
             license = license,
             parts = parts.sortedBy { it.index },
-            topics = topics
+            topics = topics,
+            contentVersion = contentVersion
         )
     }
 
@@ -303,6 +313,7 @@ object DeckJsonCodec {
 
     fun toJson(deck: DeckJson): JsonValue.Obj = JsonValue.mapOfDefined(
         "version" to JsonValue.of(deck.version),
+        "content_version" to JsonValue.of(deck.contentVersion),
         "title" to JsonValue.of(deck.title),
         "source_lang" to JsonValue.of(deck.sourceLang),
         "target_lang" to JsonValue.of(deck.targetLang),

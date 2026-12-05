@@ -21,6 +21,7 @@ def test_catalog_entries_match_deck_files_and_card_counts():
         deck = json.loads(deck_path.read_text(encoding="utf-8"))
         assert sum(len(part["cards"]) for part in deck["parts"]) == entry["card_count"]
         assert deck["license"] == "Apache-2.0"
+        assert isinstance(deck.get("content_version"), int) and deck["content_version"] >= 1
         assert all(card.get("source") == "original" for part in deck["parts"] for card in part["cards"])
 
 

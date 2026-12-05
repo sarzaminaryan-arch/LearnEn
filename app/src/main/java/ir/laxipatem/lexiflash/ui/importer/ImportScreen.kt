@@ -365,22 +365,39 @@ private fun PreviewStep(
                     text = stringResource(R.string.import_part_count),
                     style = MaterialTheme.typography.labelLarge
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(
-                        onClick = { onPartCountChange(state.requestedParts - 1) },
-                        enabled = state.requestedParts > ImportUiState.MIN_PARTS,
-                        modifier = Modifier.heightIn(min = 48.dp)
-                    ) { Text("−") }
+                if (state.sourceDeck == null) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
+                            onClick = { onPartCountChange(state.requestedParts - 1) },
+                            enabled = state.requestedParts > ImportUiState.MIN_PARTS,
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        ) { Text("−") }
+                        Text(
+                            text = Formatters.number(state.partCount, false),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        TextButton(
+                            onClick = { onPartCountChange(state.requestedParts + 1) },
+                            enabled = state.requestedParts < ImportUiState.MAX_PARTS,
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        ) { Text("+") }
+                    }
+                } else {
                     Text(
-                        text = Formatters.number(state.partCount, false),
+                        text = Formatters.number(state.sourceDeck.parts.size, false),
                         style = MaterialTheme.typography.titleMedium
                     )
-                    TextButton(
-                        onClick = { onPartCountChange(state.requestedParts + 1) },
-                        enabled = state.requestedParts < ImportUiState.MAX_PARTS,
-                        modifier = Modifier.heightIn(min = 48.dp)
-                    ) { Text("+") }
                 }
+            }
+        }
+
+        if (state.sourceDeck != null) {
+            item {
+                Text(
+                    text = stringResource(R.string.import_original_stages_kept),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.secondary
+                )
             }
         }
 

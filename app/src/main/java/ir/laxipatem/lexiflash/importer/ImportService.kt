@@ -2,6 +2,8 @@ package ir.laxipatem.lexiflash.importer
 
 import android.util.Log
 import ir.laxipatem.lexiflash.data.model.DeckJson
+import ir.laxipatem.lexiflash.data.model.JsonParser
+import ir.laxipatem.lexiflash.data.model.JsonValue
 import ir.laxipatem.lexiflash.data.model.VocabJson
 
 /**
@@ -24,7 +26,9 @@ class ImportService(
     data class SingleFileResult(
         val deckTitle: String,
         val cards: List<DraftCard>,
-        val detectedFormat: String
+        val detectedFormat: String,
+        /** Original structure for deck.json imports; retained through preview/save. */
+        val sourceDeck: DeckJson? = null
     )
 
     /** Result of pairing two subtitle files. */
@@ -42,7 +46,9 @@ class ImportService(
         val startMs: Long?,
         val pendingTranslation: Boolean,
         val machineTranslated: Boolean = false,
-        val vocab: List<VocabJson> = emptyList()
+        val vocab: List<VocabJson> = emptyList(),
+        /** Non-null only when retaining card identity from a deck.json source. */
+        val sourceCardId: String? = null
     )
 
     /**
@@ -59,6 +65,12 @@ class ImportService(
             if (text.isBlank()) {
                 throw IllegalArgumentException("The file is empty.")
             }
+            val jsonRoot = JsonParser.parseOrNull(text) as? JsonValue.Obj
+            if (jsonRoot?.array("decks") != null && jsonRoot.array("parts") == null) {
+                throw IllegalArgumentException(
+                    "This is a catalogue index, not a course file. Open Catalog in the app to install its decks, or select a deck JSON file."
+                )
+            }
             val head = text.take(HEAD_CHARS)
             val parser = detectParser(fileName, head)
                 ?: throw IllegalArgumentException("Unsupported file format: $fileName")
@@ -74,7 +86,8 @@ class ImportService(
                 return@runCatching SingleFileResult(
                     deckTitle = deck.title,
                     cards = cards,
-                    detectedFormat = "deck.json"
+                    detectedFormat = "deck.json",
+                    sourceDeck = deck
                 )
             }
 
@@ -221,7 +234,8 @@ class ImportService(
                 startMs = card.startMs ?: cues.getOrNull(index)?.startMs,
                 pendingTranslation = card.persian.isNullOrBlank(),
                 machineTranslated = false,
-                vocab = card.vocab
+                vocab = card.vocab,
+                sourceCardId = card.id
             )
         }
     }

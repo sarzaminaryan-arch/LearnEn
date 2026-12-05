@@ -195,6 +195,7 @@
     <string name="import_preview_title">Preview</string>
     <string name="import_deck_name">Deck name</string>
     <string name="import_part_count">Number of parts</string>
+    <string name="import_original_stages_kept">The deck file’s original learning stages will be preserved.</string>
     <string name="import_card_count">%1$d cards</string>
     <string name="import_card_pending">Translation pending</string>
     <string name="import_edit_translation">Edit translation</string>
@@ -228,6 +229,8 @@
     <string name="tts_unavailable">English speech is not installed on this device.</string>
     <string name="tts_install">Install speech data</string>
     <string name="tts_install_failed">No app on this device can install speech data.</string>
+    <string name="tts_engine_failed">English speech could not start. Check the device’s text-to-speech settings.</string>
+    <string name="tts_playback_failed">The device could not play this sentence. Check speech volume and voice data.</string>
 
     <!-- Export -->
     <string name="export_title">Export deck</string>

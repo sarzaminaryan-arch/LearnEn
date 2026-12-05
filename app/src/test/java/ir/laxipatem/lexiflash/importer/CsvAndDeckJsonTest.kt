@@ -120,11 +120,39 @@ class CsvAndDeckJsonTest {
     fun `deck json parses into the model`() {
         val deck = DeckJsonCodec.parse(minimalDeck)
         assertEquals(1, deck.version)
+        assertEquals("legacy decks default their content revision to schema revision", 1, deck.contentVersion)
         assertEquals("Test deck", deck.title)
         assertEquals("en", deck.sourceLang)
         assertEquals("fa", deck.targetLang)
         assertEquals(1, deck.parts.size)
         assertEquals(2, deck.cardCount)
+    }
+
+    @Test
+    fun `deck json import retains original part and card identity for saving`() {
+        val result = ImportService().importSingleFile(
+            bytes = minimalDeck.toByteArray(Charsets.UTF_8),
+            fileName = "course.json",
+            fallbackTitle = "fallback"
+        ).getOrThrow()
+
+        assertEquals("deck.json", result.detectedFormat)
+        assertEquals(1, result.sourceDeck?.parts?.size)
+        assertEquals(listOf("a", "b"), result.cards.map { it.sourceCardId })
+    }
+
+    @Test
+    fun `catalog manifest reports the correct installation route instead of treating as a deck`() {
+        val manifest = """{"version":1,"decks":[{"id":"lexiflash-course"}]}"""
+        val error = ImportService().importSingleFile(
+            bytes = manifest.toByteArray(Charsets.UTF_8),
+            fileName = "catalog.json",
+            fallbackTitle = "catalog"
+        ).exceptionOrNull()
+
+        assertNotNull(error)
+        assertTrue(error!!.message!!.contains("catalogue index"))
+        assertTrue(error.message!!.contains("Open Catalog"))
     }
 
     @Test
@@ -173,6 +201,20 @@ class CsvAndDeckJsonTest {
     @Test(expected = DeckValidationException::class)
     fun `deck json rejects a missing parts array`() {
         DeckJsonCodec.parse("""{"version":1,"title":"T","source_lang":"en","target_lang":"fa","license":"x"}""")
+    }
+
+    @Test(expected = DeckValidationException::class)
+    fun `deck json rejects a malformed content revision`() {
+        DeckJsonCodec.parse(minimalDeck.replace("\"version\": 1,", "\"version\": 1,\n  \"content_version\": \"three\","))
+    }
+
+    @Test
+    fun `deck json round trips content revision without changing schema revision`() {
+        val deck = DeckJsonCodec.parse(minimalDeck.replace("\"version\": 1,", "\"version\": 2,\n  \"content_version\": 7,"))
+        val written = DeckJsonCodec.toJson(deck).toJsonString()
+        val reparsed = DeckJsonCodec.parse(written)
+        assertEquals(2, reparsed.version)
+        assertEquals(7, reparsed.contentVersion)
     }
 
     @Test

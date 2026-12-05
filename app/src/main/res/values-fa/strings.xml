@@ -195,6 +195,7 @@
     <string name="import_preview_title">پیش‌نمایش</string>
     <string name="import_deck_name">نام دسته</string>
     <string name="import_part_count">تعداد بخش‌ها</string>
+    <string name="import_original_stages_kept">مرحله‌های اصلی فایل دوره بدون تغییر حفظ می‌شوند.</string>
     <string name="import_card_count">%1$d کارت</string>
     <string name="import_card_pending">ترجمه بعداً</string>
     <string name="import_edit_translation">ویرایش ترجمه</string>
@@ -228,6 +229,8 @@
     <string name="tts_unavailable">صدای انگلیسی روی این دستگاه نصب نیست.</string>
     <string name="tts_install">نصب داده‌ی صوتی</string>
     <string name="tts_install_failed">هیچ برنامه‌ای روی این دستگاه نمی‌تواند داده‌ی صوتی نصب کند.</string>
+    <string name="tts_engine_failed">صدای انگلیسی شروع نشد. تنظیمات تبدیل متن به گفتار دستگاه را بررسی کنید.</string>
+    <string name="tts_playback_failed">دستگاه نتوانست این جمله را پخش کند. بلندی صدا و داده‌ی صوتی را بررسی کنید.</string>
 
     <!-- خروجی -->
     <string name="export_title">خروجی دسته</string>

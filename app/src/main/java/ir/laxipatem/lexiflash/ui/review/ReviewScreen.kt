@@ -25,7 +25,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -124,6 +126,8 @@ fun ReviewScreen(container: AppContainer) {
                     }
 
                     if (card != null) {
+                        var speechError by remember(card.id) { mutableStateOf(false) }
+                        var installUnavailable by remember(card.id) { mutableStateOf(false) }
                         FlipCard(
                             front = {
                                 Column(
@@ -132,12 +136,50 @@ fun ReviewScreen(container: AppContainer) {
                                 ) {
                                     CardFront(english = card.english)
                                     IconButton(
-                                        onClick = { tts.speak(card.english) },
+                                        onClick = { speechError = !tts.speak(card.english) },
                                         enabled = ttsState == TtsState.Ready
                                     ) {
                                         Icon(
                                             imageVector = Icons.Filled.VolumeUp,
                                             contentDescription = stringResource(R.string.cd_speech)
+                                        )
+                                    }
+                                    when (ttsState) {
+                                        TtsState.VoiceMissing -> {
+                                            Text(
+                                                text = stringResource(R.string.tts_unavailable),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.error,
+                                                textAlign = TextAlign.Center
+                                            )
+                                            Button(onClick = {
+                                                installUnavailable = !tts.openInstallVoiceData()
+                                            }) {
+                                                Text(stringResource(R.string.tts_install))
+                                            }
+                                        }
+                                        TtsState.Failed -> Text(
+                                            text = stringResource(R.string.tts_engine_failed),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.error,
+                                            textAlign = TextAlign.Center
+                                        )
+                                        else -> Unit
+                                    }
+                                    if (installUnavailable) {
+                                        Text(
+                                            text = stringResource(R.string.tts_install_failed),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.error,
+                                            textAlign = TextAlign.Center
+                                        )
+                                    }
+                                    if (speechError) {
+                                        Text(
+                                            text = stringResource(R.string.tts_playback_failed),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.error,
+                                            textAlign = TextAlign.Center
                                         )
                                     }
                                 }

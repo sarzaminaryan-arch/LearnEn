@@ -17,6 +17,7 @@ device.
 ```json
 {
   "version": 2,
+  "content_version": 3,
   "title": "LexiFlash English–Persian core deck",
   "source_lang": "en",
   "target_lang": "fa",
@@ -32,7 +33,8 @@ device.
 
 | Field | Type | Required | Rules |
 |---|---|---|---|
-| `version` | integer | yes | Current schema is `2`; a document with a higher number is rejected. Version 2 adds topic metadata and card-to-topic references. |
+| `version` | integer | yes | JSON schema revision. Current schema is `2`; a document with a higher number is rejected. Version 2 adds topic metadata and card-to-topic references. |
+| `content_version` | integer | no | Monotonic revision of the deck's content, independent of the JSON schema. Defaults to `version` for older documents. Bump this when replacing bundled course content so installed copies update while matching card IDs preserve review progress. |
 | `title` | string | yes | 1–200 characters after trimming. Used as the deck name. |
 | `source_lang` | string | yes | Must be `"en"`. |
 | `target_lang` | string | yes | Must be `"fa"`. |

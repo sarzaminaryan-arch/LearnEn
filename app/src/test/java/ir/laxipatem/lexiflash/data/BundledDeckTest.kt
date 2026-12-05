@@ -89,6 +89,7 @@ class BundledDeckTest {
         assertTrue("core deck should hold at least 300 cards", deck.cardCount >= 300)
         assertEquals("core deck should have eight levels", 8, deck.parts.size)
         assertEquals("core deck should have 16 topics", 16, deck.topics.size)
+        assertTrue("course content revision should be newer than the schema", deck.contentVersion > deck.version)
         assertTrue(deck.allCards().all { it.topicId in deck.topics.map { topic -> topic.id } })
         for (part in deck.parts) {
             assertTrue(

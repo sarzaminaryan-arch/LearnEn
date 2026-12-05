@@ -11,6 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "catalog" / "source_cards.json"
 DECK_ID = "lexiflash-course"
 LICENSE = "Apache-2.0"
+CONTENT_VERSION = 3  # Bump when the bundled course contents change; preserves existing learners' progress.
 REMOTE_ROOT = "https://raw.githubusercontent.com/sarzaminaryan-arch/LearnEn/main/catalog"
 
 
@@ -58,6 +59,7 @@ def build_deck(source: dict) -> dict:
 
     return {
         "version": 2,
+        "content_version": CONTENT_VERSION,
         "title": "دورهٔ کامل انگلیسی–فارسی LexiFlash",
         "source_lang": "en",
         "target_lang": "fa",

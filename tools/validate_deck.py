@@ -39,6 +39,9 @@ def deep_check(deck: dict) -> List[str]:
 
     if deck.get("version", 0) > 2:
         problems.append(f"version {deck['version']} is newer than the app supports (2)")
+    content_version = deck.get("content_version", deck.get("version", 1))
+    if type(content_version) is not int or content_version <= 0:
+        problems.append("content_version must be a positive integer")
 
     topic_ids = {topic.get("id") for topic in deck.get("topics", []) if isinstance(topic, dict)}
     if deck.get("version", 1) >= 2 and not topic_ids:

@@ -13,6 +13,8 @@ import ir.laxipatem.lexiflash.data.model.DeckCardJson
 import ir.laxipatem.lexiflash.data.model.DeckJson
 import ir.laxipatem.lexiflash.data.model.DeckJsonCodec
 import ir.laxipatem.lexiflash.data.model.DeckPartJson
+import ir.laxipatem.lexiflash.data.model.DeckSchema
+import ir.laxipatem.lexiflash.data.model.DeckTopicJson
 import ir.laxipatem.lexiflash.importer.DraftDeck
 import ir.laxipatem.lexiflash.importer.PartSplitter
 import java.io.IOException
@@ -27,9 +29,9 @@ import kotlinx.coroutines.withContext
  * Owns decks and their cards: the bundled core deck, imported decks and the
  * online download path.
  *
- * The core deck is versioned. On first launch, and whenever the bundled
- * `core_deck.json` carries a higher version than the one recorded in settings,
- * the deck is re-read from assets. Re-import preserves study progress: existing
+ * The core deck is versioned independently from its JSON schema. On first launch,
+ * and whenever bundled `core_deck.json` has a higher content revision than the
+ * installed deck, the deck is re-read from assets. Re-import preserves study progress: existing
  * cards are updated in place and only genuinely new cards are inserted.
  */
 class DeckRepository(
@@ -67,7 +69,7 @@ class DeckRepository(
                     ?.let { DeckJsonCodec.parseResult(it).getOrNull() }
                 ?: throw IOException("Neither the core deck nor the sample deck could be read.")
 
-            if (existing != null && existing.version >= loaded.version) {
+            if (existing != null && existing.version >= loaded.contentVersion) {
                 settings.setCoreDeckVersion(existing.version)
                 return@runCatching deckDao.cardCount(existing.id)
             }
@@ -78,7 +80,7 @@ class DeckRepository(
                 isCore = true,
                 preserveProgress = true
             )
-            settings.setCoreDeckVersion(loaded.version)
+            settings.setCoreDeckVersion(loaded.contentVersion)
             count
         }
     }
@@ -113,7 +115,7 @@ class DeckRepository(
                     sourceLang = deck.sourceLang,
                     targetLang = deck.targetLang,
                     license = deck.license,
-                    version = deck.version,
+                    version = deck.contentVersion,
                     partCount = deck.parts.size,
                     isCore = isCore,
                     createdAt = System.currentTimeMillis()
@@ -124,7 +126,7 @@ class DeckRepository(
             deckDao.updateDeckMeta(
                 deckId = deckId,
                 title = deck.title,
-                version = deck.version,
+                version = deck.contentVersion,
                 partCount = deck.parts.size,
                 license = deck.license
             )
@@ -173,6 +175,18 @@ class DeckRepository(
         .trim()
         .lowercase(java.util.Locale.ROOT)
         .replace(Regex("\\s+"), " ")
+
+    /** Card IDs are global Room primary keys; namespace copies so decks cannot steal each other's cards. */
+    private fun DeckJson.withCardIdNamespace(namespace: String): DeckJson = copy(
+        parts = parts.map { part ->
+            part.copy(cards = part.cards.map { card ->
+                val uniqueId = UUID.nameUUIDFromBytes(
+                    "$namespace:${card.id}".toByteArray(Charsets.UTF_8)
+                )
+                card.copy(id = "card-$uniqueId")
+            })
+        }
+    )
 
     private fun DeckCardJson.toEntity(deckId: Long, partIndex: Int, order: Int) = CardEntity(
         id = id,
@@ -252,7 +266,7 @@ class DeckRepository(
     /** Saves a deck parsed from user-supplied deck.json text as a new copy. */
     suspend fun saveDeckFromJson(jsonText: String): Result<Long> = withContext(ioDispatcher) {
         runCatching {
-            val deck = DeckJsonCodec.parse(jsonText)
+            val deck = DeckJsonCodec.parse(jsonText).withCardIdNamespace("imp-${UUID.randomUUID()}")
             val key = "dl-" + UUID.randomUUID().toString()
             writeDeck(key = key, deck = deck, isCore = false, preserveProgress = false)
             deckDao.deckByKey(key)?.id
@@ -271,7 +285,7 @@ class DeckRepository(
                 require(catalogId.matches(Regex("[A-Za-z0-9._-]{1,128}"))) {
                     "The catalogue entry id is invalid."
                 }
-                val deck = DeckJsonCodec.parse(jsonText)
+                val deck = DeckJsonCodec.parse(jsonText).withCardIdNamespace("catalog:$catalogId")
                 val key = "catalog-$catalogId"
                 writeDeck(key = key, deck = deck, isCore = false, preserveProgress = true)
                 deckDao.deckByKey(key)?.id
@@ -338,13 +352,24 @@ class DeckRepository(
                     }
                 )
             }
+            val exportedCards = parts.flatMap { it.cards }
+            val canExportTopics = exportedCards.isNotEmpty() && exportedCards.all { it.topicId != null }
+            val topics = if (canExportTopics) {
+                exportedCards.mapNotNull { it.topicId }.distinct().map { id ->
+                    DeckTopicJson(id = id, title = id, titleEn = id)
+                }
+            } else {
+                emptyList()
+            }
             val document = DeckJson(
-                version = deck.version.coerceAtLeast(1),
+                version = if (canExportTopics) DeckSchema.CURRENT_VERSION else 1,
+                contentVersion = deck.version.coerceAtLeast(1),
                 title = deck.title,
                 sourceLang = deck.sourceLang,
                 targetLang = deck.targetLang,
                 license = deck.license,
-                parts = parts
+                parts = parts,
+                topics = topics
             )
             DeckJsonCodec.encode(document)
         }
