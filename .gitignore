@@ -50,3 +50,4 @@ tatoeba/
 *.jpeg
 *.webp
 dist/
+build-output/
