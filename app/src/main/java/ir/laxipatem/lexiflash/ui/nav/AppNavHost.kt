@@ -159,6 +159,7 @@ fun AppNavHost(
                     deckId = deckId,
                     partIndex = partIndex,
                     onStartQuiz = { navController.navigate(Routes.quiz(deckId, partIndex)) },
+                    onStartFinalExam = { navController.navigate(Routes.quiz(deckId, partIndex, finalExam = true)) },
                     onBack = { navController.popBackStack() }
                 )
             }
@@ -167,18 +168,21 @@ fun AppNavHost(
                 route = Routes.QUIZ,
                 arguments = listOf(
                     navArgument(Routes.ARG_DECK_ID) { type = NavType.LongType },
-                    navArgument(Routes.ARG_PART_INDEX) { type = NavType.IntType }
+                    navArgument(Routes.ARG_PART_INDEX) { type = NavType.IntType },
+                    navArgument(Routes.ARG_FINAL_EXAM) { type = NavType.BoolType; defaultValue = false }
                 )
             ) { entry ->
                 val deckId = entry.arguments?.getLong(Routes.ARG_DECK_ID) ?: 0L
                 val partIndex = entry.arguments?.getInt(Routes.ARG_PART_INDEX) ?: 1
+                val isFinalExam = entry.arguments?.getBoolean(Routes.ARG_FINAL_EXAM) ?: false
                 QuizScreen(
                     container = container,
                     deckId = deckId,
                     partIndex = partIndex,
+                    isFinalExam = isFinalExam,
                     onFinished = { score, total ->
                         navController.navigate(
-                            Routes.quizResult(deckId, partIndex, score, total)
+                            Routes.quizResult(deckId, partIndex, score, total, isFinalExam)
                         ) {
                             popUpTo(Routes.QUIZ) { inclusive = true }
                         }
@@ -193,21 +197,24 @@ fun AppNavHost(
                     navArgument(Routes.ARG_DECK_ID) { type = NavType.LongType },
                     navArgument(Routes.ARG_PART_INDEX) { type = NavType.IntType },
                     navArgument(Routes.ARG_SCORE) { type = NavType.IntType },
-                    navArgument(Routes.ARG_TOTAL) { type = NavType.IntType }
+                    navArgument(Routes.ARG_TOTAL) { type = NavType.IntType },
+                    navArgument(Routes.ARG_FINAL_EXAM) { type = NavType.BoolType; defaultValue = false }
                 )
             ) { entry ->
                 val deckId = entry.arguments?.getLong(Routes.ARG_DECK_ID) ?: 0L
                 val partIndex = entry.arguments?.getInt(Routes.ARG_PART_INDEX) ?: 1
                 val score = entry.arguments?.getInt(Routes.ARG_SCORE) ?: 0
                 val total = entry.arguments?.getInt(Routes.ARG_TOTAL) ?: 0
+                val isFinalExam = entry.arguments?.getBoolean(Routes.ARG_FINAL_EXAM) ?: false
                 QuizResultScreen(
                     container = container,
                     deckId = deckId,
                     partIndex = partIndex,
                     score = score,
                     total = total,
+                    isFinalExam = isFinalExam,
                     onRetry = {
-                        navController.navigate(Routes.quiz(deckId, partIndex)) {
+                        navController.navigate(Routes.quiz(deckId, partIndex, isFinalExam)) {
                             popUpTo(Routes.QUIZ_RESULT) { inclusive = true }
                         }
                     },

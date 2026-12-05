@@ -53,8 +53,15 @@ import ir.laxipatem.lexiflash.ui.common.ViewModelFactories
 
 /** MIME filter used for the deck picker: text formats plus JSON. */
 private val IMPORT_MIME_TYPES = arrayOf(
+    // SAF providers commonly expose SRT as application/x-subrip or even
+    // application/octet-stream. Include a wildcard as providers disagree on
+    // subtitle MIME registrations and may otherwise hide valid .srt files.
+    "*/*",
     "text/*",
     "application/json",
+    "application/x-subrip",
+    "application/x-ssa",
+    "application/x-ass",
     "application/octet-stream"
 )
 
@@ -88,6 +95,8 @@ fun ImportScreen(
 
     // Holds the English file while the learner picks the matching Persian one.
     var pendingEnglish by remember { mutableStateOf<Pair<Uri, String>?>(null) }
+    var selectedEnglishName by remember { mutableStateOf<String?>(null) }
+    var selectedPersianName by remember { mutableStateOf<String?>(null) }
 
     val singlePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
@@ -98,28 +107,36 @@ fun ImportScreen(
         }
     }
 
-    val englishPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri: Uri? ->
-        uri?.let {
-            Log.d("LexiImport", "picker selected English uri=$it mime=${runCatching { context.contentResolver.getType(it) }.getOrNull()}")
-            pendingEnglish = it to uriName(context, it)
-        }
-    }
-
     val persianPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
         val english = pendingEnglish
         if (uri != null && english != null) {
+            val persianName = uriName(context, uri)
             Log.d("LexiImport", "picker selected Persian uri=$uri mime=${runCatching { context.contentResolver.getType(uri) }.getOrNull()}")
+            selectedPersianName = persianName
             viewModel.importBilingual(
                 englishUri = english.first,
                 englishName = english.second,
                 persianUri = uri,
-                persianName = uriName(context, uri)
+                persianName = persianName
             )
             pendingEnglish = null
+        }
+    }
+
+    val englishPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri: Uri? ->
+        uri?.let {
+            val englishName = uriName(context, it)
+            Log.d("LexiImport", "picker selected English uri=$it mime=${runCatching { context.contentResolver.getType(it) }.getOrNull()}")
+            pendingEnglish = it to englishName
+            selectedEnglishName = englishName
+            selectedPersianName = null
+            // Continue the two-file workflow immediately, so selecting English
+            // never looks like a dead button. The Persian picker visibly follows.
+            persianPicker.launch(IMPORT_MIME_TYPES)
         }
     }
 
@@ -162,7 +179,12 @@ fun ImportScreen(
                     onAcceptDisclaimer = viewModel::acceptDisclaimer,
                     onPickSingle = { singlePicker.launch(IMPORT_MIME_TYPES) },
                     onPickEnglish = { englishPicker.launch(IMPORT_MIME_TYPES) },
-                    onPickPersian = { persianPicker.launch(IMPORT_MIME_TYPES) }
+                    onPickPersian = {
+                        if (pendingEnglish == null) englishPicker.launch(IMPORT_MIME_TYPES)
+                        else persianPicker.launch(IMPORT_MIME_TYPES)
+                    },
+                    selectedEnglishName = selectedEnglishName,
+                    selectedPersianName = selectedPersianName
                 )
 
                 ImportStep.PREVIEW -> PreviewStep(
@@ -198,7 +220,9 @@ private fun PickStep(
     onAcceptDisclaimer: () -> Unit,
     onPickSingle: () -> Unit,
     onPickEnglish: () -> Unit,
-    onPickPersian: () -> Unit
+    onPickPersian: () -> Unit,
+    selectedEnglishName: String?,
+    selectedPersianName: String?
 ) {
     // A scrolling list, not a plain Column. The pick step is taller than a small
     // phone once the disclaimer is shown, and a Column cannot scroll: the last
@@ -273,10 +297,15 @@ private fun PickStep(
                 onClick = if (showDisclaimer) null else onPickEnglish,
                 enabled = !showDisclaimer
             ) {
-                Text(
-                    text = stringResource(R.string.import_bilingual_english),
-                    style = MaterialTheme.typography.titleSmall
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = stringResource(R.string.import_bilingual_english),
+                        style = MaterialTheme.typography.titleSmall
+                    )
+                    selectedEnglishName?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
             }
         }
 
@@ -285,10 +314,15 @@ private fun PickStep(
                 onClick = if (showDisclaimer) null else onPickPersian,
                 enabled = !showDisclaimer
             ) {
-                Text(
-                    text = stringResource(R.string.import_bilingual_persian),
-                    style = MaterialTheme.typography.titleSmall
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = stringResource(R.string.import_bilingual_persian),
+                        style = MaterialTheme.typography.titleSmall
+                    )
+                    selectedPersianName?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
             }
         }
     }

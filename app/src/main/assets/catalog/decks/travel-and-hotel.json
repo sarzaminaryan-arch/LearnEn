@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "title": "Travel and the hotel",
+  "source_lang": "en",
+  "target_lang": "fa",
+  "license": "Apache-2.0",
+  "parts": [
+    {
+      "index": 1,
+      "cards": [
+        {
+          "id": "tra-001",
+          "english": "I have a reservation under the name Rahimi.",
+          "persian": "به نام رحیمی رزرو دارم.",
+          "vocab": [
+            {
+              "word": "reservation",
+              "meaning": "رزرو"
+            }
+          ],
+          "difficulty": 0.108,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "tra-002",
+          "english": "What time is check-in?",
+          "persian": "ساعت ورود به اتاق چه زمانی است؟",
+          "vocab": [
+            {
+              "word": "check-in",
+              "meaning": "پذیرش؛ ورود به اتاق"
+            }
+          ],
+          "difficulty": 0.116,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "tra-003",
+          "english": "Could you store my luggage until this afternoon?",
+          "persian": "ممکن است چمدانم را تا بعدازظهر نگه دارید؟",
+          "vocab": [
+            {
+              "word": "store",
+              "meaning": "نگه‌داری کردن"
+            },
+            {
+              "word": "luggage",
+              "meaning": "چمدان؛ بار"
+            }
+          ],
+          "difficulty": 0.124,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "tra-004",
+          "english": "Is breakfast included in the room price?",
+          "persian": "آیا صبحانه در قیمت اتاق حساب شده است؟",
+          "vocab": [
+            {
+              "word": "included",
+              "meaning": "شامل‌شده"
+            },
+            {
+              "word": "price",
+              "meaning": "قیمت"
+            }
+          ],
+          "difficulty": 0.132,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "tra-005",
+          "english": "The air conditioner does not seem to be working.",
+          "persian": "به نظر می‌رسد کولر کار نمی‌کند.",
+          "vocab": [
+            {
+              "word": "air conditioner",
+              "meaning": "کولر؛ دستگاه تهویه"
+            },
+            {
+              "word": "working",
+              "meaning": "کار کردن"
+            }
+          ],
+          "difficulty": 0.14,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "cards": [
+        {
+          "id": "tra-006",
+          "english": "Could I have another room away from the elevator?",
+          "persian": "ممکن است اتاق دیگری دور از آسانسور داشته باشم؟",
+          "vocab": [
+            {
+              "word": "away",
+              "meaning": "دور از"
+            },
+            {
+              "word": "elevator",
+              "meaning": "آسانسور"
+            }
+          ],
+          "difficulty": 0.148,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "tra-007",
+          "english": "How do I get to the train station from here?",
+          "persian": "از اینجا چطور به ایستگاه قطار بروم؟",
+          "vocab": [
+            {
+              "word": "station",
+              "meaning": "ایستگاه"
+            }
+          ],
+          "difficulty": 0.156,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "tra-008",
+          "english": "Does this bus stop near the museum?",
+          "persian": "آیا این اتوبوس نزدیک موزه توقف می‌کند؟",
+          "vocab": [
+            {
+              "word": "museum",
+              "meaning": "موزه"
+            },
+            {
+              "word": "stop",
+              "meaning": "توقف کردن؛ ایستگاه"
+            }
+          ],
+          "difficulty": 0.164,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "tra-009",
+          "english": "My flight has been delayed by two hours.",
+          "persian": "پروازم دو ساعت تأخیر داشته است.",
+          "vocab": [
+            {
+              "word": "flight",
+              "meaning": "پرواز"
+            },
+            {
+              "word": "delayed",
+              "meaning": "با تأخیر"
+            }
+          ],
+          "difficulty": 0.172,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "tra-010",
+          "english": "Where can I report a lost bag?",
+          "persian": "گم‌شدن کیف را کجا می‌توانم گزارش کنم؟",
+          "vocab": [
+            {
+              "word": "report",
+              "meaning": "گزارش کردن"
+            },
+            {
+              "word": "lost",
+              "meaning": "گم‌شده"
+            }
+          ],
+          "difficulty": 0.18,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cards": [
+        {
+          "id": "tra-011",
+          "english": "Could you call a taxi for us, please?",
+          "persian": "ممکن است لطفاً برای ما تاکسی بگیرید؟",
+          "vocab": [
+            {
+              "word": "taxi",
+              "meaning": "تاکسی"
+            }
+          ],
+          "difficulty": 0.188,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "tra-012",
+          "english": "Please tell me when we reach the next stop.",
+          "persian": "لطفاً وقتی به ایستگاه بعدی رسیدیم به من بگویید.",
+          "vocab": [
+            {
+              "word": "reach",
+              "meaning": "رسیدن به"
+            },
+            {
+              "word": "next",
+              "meaning": "بعدی"
+            }
+          ],
+          "difficulty": 0.196,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "tra-013",
+          "english": "I would like to extend my stay by one night.",
+          "persian": "می‌خواهم اقامتم را یک شب تمدید کنم.",
+          "vocab": [
+            {
+              "word": "extend",
+              "meaning": "تمدید کردن"
+            },
+            {
+              "word": "stay",
+              "meaning": "اقامت؛ ماندن"
+            }
+          ],
+          "difficulty": 0.204,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        },
+        {
+          "id": "tra-014",
+          "english": "Is there a safe place to leave our bags?",
+          "persian": "جای امنی هست که کیف‌هایمان را بگذاریم؟",
+          "vocab": [
+            {
+              "word": "safe",
+              "meaning": "امن"
+            },
+            {
+              "word": "leave",
+              "meaning": "گذاشتن؛ ترک کردن"
+            }
+          ],
+          "difficulty": 0.212,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "tra-015",
+          "english": "Thank you for helping us find our way.",
+          "persian": "ممنون که کمک کردید راه‌مان را پیدا کنیم.",
+          "vocab": [
+            {
+              "word": "helping",
+              "meaning": "کمک کردن"
+            },
+            {
+              "word": "way",
+              "meaning": "راه"
+            }
+          ],
+          "difficulty": 0.22,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    }
+  ]
+}

@@ -15,18 +15,19 @@ object Routes {
 
     // Pushed destinations.
     const val STUDY = "study/{deckId}/{partIndex}"
-    const val QUIZ = "quiz/{deckId}/{partIndex}"
-    const val QUIZ_RESULT = "quizResult/{deckId}/{partIndex}/{score}/{total}"
+    const val QUIZ = "quiz/{deckId}/{partIndex}?finalExam={finalExam}"
+    const val QUIZ_RESULT = "quizResult/{deckId}/{partIndex}/{score}/{total}/{finalExam}"
     const val IMPORT = "import"
     const val ABOUT = "about"
     const val CATALOG = "catalog"
 
     fun study(deckId: Long, partIndex: Int): String = "study/$deckId/$partIndex"
 
-    fun quiz(deckId: Long, partIndex: Int): String = "quiz/$deckId/$partIndex"
+    fun quiz(deckId: Long, partIndex: Int, finalExam: Boolean = false): String =
+        "quiz/$deckId/$partIndex?finalExam=$finalExam"
 
-    fun quizResult(deckId: Long, partIndex: Int, score: Int, total: Int): String =
-        "quizResult/$deckId/$partIndex/$score/$total"
+    fun quizResult(deckId: Long, partIndex: Int, score: Int, total: Int, finalExam: Boolean = false): String =
+        "quizResult/$deckId/$partIndex/$score/$total/$finalExam"
 
     /** Every destination that shows the bottom navigation bar. */
     val bottomBarDestinations: Set<String> = setOf(HOME, REVIEW, PROGRESS, SETTINGS)
@@ -35,4 +36,5 @@ object Routes {
     const val ARG_PART_INDEX = "partIndex"
     const val ARG_SCORE = "score"
     const val ARG_TOTAL = "total"
+    const val ARG_FINAL_EXAM = "finalExam"
 }

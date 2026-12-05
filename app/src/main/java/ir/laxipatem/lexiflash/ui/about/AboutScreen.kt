@@ -109,19 +109,9 @@ fun AboutScreen(onBack: () -> Unit) {
 
             item { AboutCard(title = stringResource(R.string.about_data_section)) {
                 Text(
-                    text = stringResource(R.string.about_tatoeba),
-                    style = MaterialTheme.typography.titleSmall
-                )
-                Text(
                     text = stringResource(R.string.about_tatoeba_body),
                     style = MaterialTheme.typography.bodyMedium
                 )
-                TextButton(
-                    onClick = { uriHandler.openUri("https://tatoeba.org") },
-                    modifier = Modifier.heightIn(min = 48.dp)
-                ) {
-                    Text(stringResource(R.string.about_open_tatoeba))
-                }
             } }
 
             item { AboutCard(title = stringResource(R.string.about_licenses_section)) {

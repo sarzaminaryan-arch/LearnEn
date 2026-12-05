@@ -20,6 +20,7 @@ import java.util.UUID
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
 /**
@@ -59,17 +60,17 @@ class DeckRepository(
      */
     suspend fun ensureCoreDeck(): Result<Int> = withContext(ioDispatcher) {
         runCatching {
-            val storedVersion = settings.current().coreDeckVersion
             val existing = deckDao.deckByKey(CORE_DECK_KEY)
-            if (existing != null && existing.version >= storedVersion && storedVersion > 0) {
-                return@runCatching deckDao.cardCount(existing.id)
-            }
-
             val loaded = readAsset(CORE_DECK_ASSET)
                 ?.let { DeckJsonCodec.parseResult(it).getOrNull() }
                 ?: readAsset(SAMPLE_DECK_ASSET)
                     ?.let { DeckJsonCodec.parseResult(it).getOrNull() }
                 ?: throw IOException("Neither the core deck nor the sample deck could be read.")
+
+            if (existing != null && existing.version >= loaded.version) {
+                settings.setCoreDeckVersion(existing.version)
+                return@runCatching deckDao.cardCount(existing.id)
+            }
 
             val count = writeDeck(
                 key = CORE_DECK_KEY,
@@ -132,12 +133,28 @@ class DeckRepository(
             }
         }
 
+        val previousCards = if (preserveProgress && existing != null) {
+            deckDao.cardsOfDeck(deckId)
+        } else {
+            emptyList()
+        }
+        // Preserve state across course replacements even when an old content id
+        // differs: exact English matches are assigned their existing Room id.
+        val previousById = previousCards.associateBy { it.id }
+        val previousByEnglish = previousCards.groupBy { progressMatchKey(it.english) }
+        val preservedIds = HashSet<String>()
         val incomingIds = HashSet<String>()
         val entities = ArrayList<CardEntity>(deck.cardCount)
         deck.parts.forEach { part ->
             part.cards.forEachIndexed { order, card ->
-                incomingIds += card.id
-                entities += card.toEntity(deckId, part.index, order)
+                val previous = previousById[card.id]?.takeIf { it.id !in preservedIds }
+                    ?: previousByEnglish[progressMatchKey(card.english)]
+                        ?.firstOrNull { it.id !in preservedIds }
+                val entity = card.toEntity(deckId, part.index, order)
+                    .copy(id = previous?.id ?: card.id)
+                preservedIds += entity.id
+                incomingIds += entity.id
+                entities += entity
             }
         }
 
@@ -152,6 +169,11 @@ class DeckRepository(
         entities.size
     }
 
+    private fun progressMatchKey(text: String): String = text
+        .trim()
+        .lowercase(java.util.Locale.ROOT)
+        .replace(Regex("\\s+"), " ")
+
     private fun DeckCardJson.toEntity(deckId: Long, partIndex: Int, order: Int) = CardEntity(
         id = id,
         deckId = deckId,
@@ -160,6 +182,7 @@ class DeckRepository(
         startMs = startMs,
         english = english,
         persian = persian,
+        topicId = topicId,
         ipa = ipa,
         vocabJson = Converters.encodeVocab(vocab),
         note = note,
@@ -209,8 +232,9 @@ class DeckRepository(
                             startMs = card.startMs,
                             english = card.english,
                             persian = card.persian,
+                            topicId = null,
                             ipa = null,
-                            vocabJson = "[]",
+                            vocabJson = Converters.encodeVocab(card.vocab),
                             note = if (card.machineTranslated) MACHINE_TRANSLATED_NOTE else null,
                             difficulty = null,
                             reviewed = !card.machineTranslated && card.persian != null,
@@ -225,7 +249,7 @@ class DeckRepository(
             }
         }
 
-    /** Saves a deck parsed from downloaded or user-supplied deck.json text. */
+    /** Saves a deck parsed from user-supplied deck.json text as a new copy. */
     suspend fun saveDeckFromJson(jsonText: String): Result<Long> = withContext(ioDispatcher) {
         runCatching {
             val deck = DeckJsonCodec.parse(jsonText)
@@ -235,6 +259,25 @@ class DeckRepository(
                 ?: throw IOException("The downloaded deck could not be stored.")
         }
     }
+
+    /**
+     * Installs or refreshes a catalogue deck under a stable key. Re-downloading
+     * the same item updates its cards in place rather than duplicating the deck
+     * or moving card IDs out from under a learner's existing review history.
+     */
+    suspend fun saveCatalogDeck(catalogId: String, jsonText: String): Result<Long> =
+        withContext(ioDispatcher) {
+            runCatching {
+                require(catalogId.matches(Regex("[A-Za-z0-9._-]{1,128}"))) {
+                    "The catalogue entry id is invalid."
+                }
+                val deck = DeckJsonCodec.parse(jsonText)
+                val key = "catalog-$catalogId"
+                writeDeck(key = key, deck = deck, isCore = false, preserveProgress = true)
+                deckDao.deckByKey(key)?.id
+                    ?: throw IOException("The catalogue deck could not be stored.")
+            }
+        }
 
     suspend fun deleteDeck(deckId: Long) = withContext(ioDispatcher) { deckDao.deleteDeck(deckId) }
 
@@ -289,7 +332,8 @@ class DeckRepository(
                             reviewed = card.reviewed,
                             source = card.source,
                             license = card.license,
-                            startMs = card.startMs
+                            startMs = card.startMs,
+                            topicId = card.topicId
                         )
                     }
                 )
@@ -306,20 +350,19 @@ class DeckRepository(
         }
     }
 
-    /**
-     * Best quiz percentage per part for [deckId].
-     *
-     * Read on demand rather than observed, because a quiz result only changes
-     * while the learner is inside the quiz flow; the home screen re-reads this
-     * map whenever the part summaries change.
-     */
+    /** Best 30-question final-exam percentage per level for [deckId]. */
+    fun observeBestQuizScores(deckId: Long): Flow<Map<Int, Int?>> =
+        database.quizDao().observeBestFinalExamScores(deckId).map { scores ->
+            scores.associate { it.partIndex to it.bestScorePercent }
+        }
+
     suspend fun bestQuizScores(deckId: Long): Map<Int, Int?> = withContext(ioDispatcher) {
         val dao = database.quizDao()
         deckDao.cardsOfDeck(deckId)
             .map { it.partIndex }
             .distinct()
             .sorted()
-            .associateWith { partIndex -> dao.bestScore(deckId, partIndex) }
+            .associateWith { partIndex -> dao.bestFinalExamScore(deckId, partIndex) }
     }
 
     companion object {

@@ -27,6 +27,11 @@ data class PartSummary(
     val seenCount: Int
 )
 
+data class PartBestScore(
+    val partIndex: Int,
+    val bestScorePercent: Int?
+)
+
 /** Projection used when a part is opened for study. */
 data class CardWithState(
     val id: String,
@@ -35,6 +40,7 @@ data class CardWithState(
     val orderInPart: Int,
     val english: String,
     val persian: String?,
+    val topicId: String?,
     val ipa: String?,
     val vocabJson: String,
     val note: String?,
@@ -154,7 +160,7 @@ interface DeckDao {
     @Query(
         """
         SELECT c.id AS id, c.deckId AS deckId, c.partIndex AS partIndex, c.orderInPart AS orderInPart,
-               c.english AS english, c.persian AS persian, c.ipa AS ipa, c.vocabJson AS vocabJson,
+               c.english AS english, c.persian AS persian, c.topicId AS topicId, c.ipa AS ipa, c.vocabJson AS vocabJson,
                c.note AS note, c.startMs AS startMs, c.translatePending AS translatePending,
                s.stability AS stability, s.difficulty AS difficulty, s.state AS state,
                s.lastReviewAt AS lastReviewAt, s.dueAt AS dueAt, s.reps AS reps,
@@ -176,7 +182,7 @@ interface DeckDao {
     @Query(
         """
         SELECT c.id AS id, c.deckId AS deckId, c.partIndex AS partIndex, c.orderInPart AS orderInPart,
-               c.english AS english, c.persian AS persian, c.ipa AS ipa, c.vocabJson AS vocabJson,
+               c.english AS english, c.persian AS persian, c.topicId AS topicId, c.ipa AS ipa, c.vocabJson AS vocabJson,
                c.note AS note, c.startMs AS startMs, c.translatePending AS translatePending,
                s.stability AS stability, s.difficulty AS difficulty, s.state AS state,
                s.lastReviewAt AS lastReviewAt, s.dueAt AS dueAt, s.reps AS reps,
@@ -192,7 +198,7 @@ interface DeckDao {
     @Query(
         """
         SELECT c.id AS id, c.deckId AS deckId, c.partIndex AS partIndex, c.orderInPart AS orderInPart,
-               c.english AS english, c.persian AS persian, c.ipa AS ipa, c.vocabJson AS vocabJson,
+               c.english AS english, c.persian AS persian, c.topicId AS topicId, c.ipa AS ipa, c.vocabJson AS vocabJson,
                c.note AS note, c.startMs AS startMs, c.translatePending AS translatePending,
                s.stability AS stability, s.difficulty AS difficulty, s.state AS state,
                s.lastReviewAt AS lastReviewAt, s.dueAt AS dueAt, s.reps AS reps,
@@ -283,8 +289,14 @@ interface QuizDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertResult(result: QuizResultEntity): Long
 
+    @Query("SELECT MAX(score * 100 / CASE WHEN total = 0 THEN 1 ELSE total END) FROM quiz_results WHERE deckId = :deckId AND partIndex = :partIndex AND isFinalExam = 1 AND total = 30")
+    suspend fun bestFinalExamScore(deckId: Long, partIndex: Int): Int?
+
     @Query("SELECT MAX(score * 100 / CASE WHEN total = 0 THEN 1 ELSE total END) FROM quiz_results WHERE deckId = :deckId AND partIndex = :partIndex")
     suspend fun bestScore(deckId: Long, partIndex: Int): Int?
+
+    @Query("SELECT partIndex AS partIndex, MAX(score * 100 / CASE WHEN total = 0 THEN 1 ELSE total END) AS bestScorePercent FROM quiz_results WHERE deckId = :deckId AND isFinalExam = 1 AND total = 30 GROUP BY partIndex")
+    fun observeBestFinalExamScores(deckId: Long): Flow<List<PartBestScore>>
 
     @Query("SELECT * FROM quiz_results WHERE deckId = :deckId ORDER BY takenAt DESC")
     suspend fun resultsForDeck(deckId: Long): List<QuizResultEntity>

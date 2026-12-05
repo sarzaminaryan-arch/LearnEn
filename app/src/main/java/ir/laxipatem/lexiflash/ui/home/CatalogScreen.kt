@@ -81,32 +81,43 @@ class CatalogViewModel(private val container: AppContainer) : ViewModel() {
 
     fun load() {
         if (_state.value.isLoading) return
+        val bundledEntries = runCatching { container.bundledCatalog.entries() }.getOrDefault(emptyList())
         val online = container.onlineFeatures
-        if (!online.isAvailable) {
-            _state.update { it.copy(hasLoaded = true, errorMessage = null) }
-            return
-        }
+        _state.value = CatalogUiState(
+            isLoading = online.isAvailable,
+            hasLoaded = !online.isAvailable,
+            entries = bundledEntries
+        )
+        if (!online.isAvailable) return
+
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, errorMessage = null) }
             val url = container.settings.current().catalogUrl
             Log.d("LexiImport", "catalog fetch starting url=$url")
             runCatching { online.fetchCatalog(url).getOrThrow() }
-                .onSuccess { entries ->
-                    Log.d("LexiImport", "catalog fetch finished entries=${entries.size}")
+                .onSuccess { remoteEntries ->
+                    // Prefer the versions packaged with this app for duplicate
+                    // ids; new remote entries are still appended. This means a
+                    // newly built APK never depends on a just-merged raw GitHub
+                    // URL before its CDN cache has caught up.
+                    val combined = LinkedHashMap<String, CatalogEntry>()
+                    bundledEntries.forEach { combined[it.id] = it }
+                    remoteEntries.forEach { combined.putIfAbsent(it.id, it) }
                     _state.value = CatalogUiState(
                         isLoading = false,
                         hasLoaded = true,
-                        entries = entries,
-                        errorMessage = null
+                        entries = combined.values.toList()
                     )
+                    Log.d("LexiImport", "catalog fetch finished entries=${combined.size}")
                 }
                 .onFailure { error ->
-                    Log.e("LexiImport", "catalog fetch failed", error)
+                    Log.e("LexiImport", "catalog fetch failed; retaining bundled catalogue", error)
                     _state.update {
                         it.copy(
                             isLoading = false,
                             hasLoaded = true,
-                            errorMessage = error.message ?: "catalog-failed"
+                            errorMessage = if (bundledEntries.isEmpty()) {
+                                error.message ?: "catalog-failed"
+                            } else null
                         )
                     }
                 }
@@ -129,13 +140,15 @@ class CatalogViewModel(private val container: AppContainer) : ViewModel() {
                 )
             }
             runCatching {
-                val json = container.onlineFeatures
-                    .downloadDeck(entry.url)
-                    .getOrThrow()
+                val json = if (entry.url.startsWith("asset://")) {
+                    container.bundledCatalog.deck(entry.id).getOrThrow()
+                } else {
+                    container.onlineFeatures.downloadDeck(entry.url).getOrThrow()
+                }
                 Log.d("LexiImport", "deck download response received chars=${json.length}")
                 _state.update { it.copy(downloadProgress = 0.6f) }
                 Log.d("LexiImport", "Room save downloaded deck starting")
-                container.decks.saveDeckFromJson(json).getOrThrow()
+                container.decks.saveCatalogDeck(entry.id, json).getOrThrow()
             }.onSuccess {
                 Log.d("LexiImport", "Room save downloaded deck finished")
                 _state.update {
@@ -164,11 +177,12 @@ class CatalogViewModel(private val container: AppContainer) : ViewModel() {
 }
 
 /**
- * Browse and download decks from the configured HTTPS catalogue.
+ * Browse and install the bundled catalogue, then supplement it from HTTPS in
+ * the online flavour. Bundled decks remain installable in airplane mode.
  *
- * The catalogue is fetched once on entry rather than behind a button: the
- * screen exists to show decks, and a tap that only reveals "the server answered
- * 404" is not a useful first interaction.
+ * The catalogue is loaded on entry rather than behind a button: the screen
+ * exists to show decks, and a tap that only reveals a server error is not a
+ * useful first interaction.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -182,10 +196,9 @@ fun CatalogScreen(container: AppContainer, onBack: () -> Unit) {
     )
     val onlineAvailable = remember(container) { container.onlineFeatures.isAvailable }
 
-    // Load on entry, once. A failure leaves the error state with its retry.
-    LaunchedEffect(onlineAvailable) {
-        if (onlineAvailable) viewModel.load()
-    }
+    // Load bundled decks in every flavour, then supplement them from the
+    // network in the online build.
+    LaunchedEffect(onlineAvailable) { viewModel.load() }
 
     Scaffold(
         topBar = {
@@ -208,10 +221,6 @@ fun CatalogScreen(container: AppContainer, onBack: () -> Unit) {
                 .padding(padding)
         ) {
             when {
-                !onlineAvailable -> EmptyState(
-                    title = stringResource(R.string.catalog_offline_note)
-                )
-
                 state.isLoading && state.entries.isEmpty() -> LoadingState()
 
                 state.errorMessage != null && state.entries.isEmpty() -> ErrorState(
@@ -230,6 +239,15 @@ fun CatalogScreen(container: AppContainer, onBack: () -> Unit) {
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
+                    if (!onlineAvailable) {
+                        item {
+                            Text(
+                                text = stringResource(R.string.catalog_bundled_note),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                     items(state.entries, key = { it.id }) { entry ->
                         CatalogDeckCard(
                             entry = entry,
@@ -244,13 +262,15 @@ fun CatalogScreen(container: AppContainer, onBack: () -> Unit) {
                         )
                     }
 
-                    item {
-                        Text(
-                            text = settings.catalogUrl,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
+                    if (onlineAvailable) {
+                        item {
+                            Text(
+                                text = settings.catalogUrl,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 8.dp)
+                            )
+                        }
                     }
                 }
             }

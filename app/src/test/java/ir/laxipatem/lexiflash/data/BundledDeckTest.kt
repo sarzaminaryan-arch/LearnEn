@@ -87,7 +87,9 @@ class BundledDeckTest {
         org.junit.Assume.assumeTrue("core_deck.json has not been generated", core.isFile)
         val deck = DeckJsonCodec.parse(core.readText(Charsets.UTF_8))
         assertTrue("core deck should hold at least 300 cards", deck.cardCount >= 300)
-        assertTrue("core deck should have 10 parts", deck.parts.size == 10)
+        assertEquals("core deck should have eight levels", 8, deck.parts.size)
+        assertEquals("core deck should have 16 topics", 16, deck.topics.size)
+        assertTrue(deck.allCards().all { it.topicId in deck.topics.map { topic -> topic.id } })
         for (part in deck.parts) {
             assertTrue(
                 "part ${part.index} is too small: ${part.cards.size}",

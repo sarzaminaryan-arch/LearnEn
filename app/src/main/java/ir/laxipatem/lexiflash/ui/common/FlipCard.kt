@@ -3,6 +3,7 @@ package ir.laxipatem.lexiflash.ui.common
 import android.provider.Settings
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,9 +26,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import ir.laxipatem.lexiflash.R
 import ir.laxipatem.lexiflash.ui.theme.FlashcardSentenceStyle
 import ir.laxipatem.lexiflash.ui.theme.FlashcardTranslationStyle
@@ -52,20 +56,18 @@ fun FlipCard(
     onFlip: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     val animationsEnabled = rememberAnimationsEnabled()
     val density = LocalDensity.current
 
     val rotation by animateFloatAsState(
         targetValue = if (flipped) 180f else 0f,
-        animationSpec = if (animationsEnabled) tween(durationMillis = 400) else tween(durationMillis = 0),
+        animationSpec = if (animationsEnabled) tween(durationMillis = 240) else tween(durationMillis = 0),
         label = "cardFlip"
     )
 
     // Only rotate when animations are allowed; otherwise show the plain state.
     val effectiveRotation = if (animationsEnabled) rotation else if (flipped) 180f else 0f
     val showBack = effectiveRotation > 90f
-    val label = stringResource(R.string.cd_flip_card)
 
     Card(
         modifier = modifier
@@ -75,10 +77,10 @@ fun FlipCard(
                 rotationY = effectiveRotation
                 cameraDistance = 12f * density.density * density.density
             }
-            .clickable(onClick = onFlip)
-            .semantics { contentDescription = label },
+            .clickable(onClick = onFlip),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
     ) {
         Box(
             modifier = Modifier
@@ -98,8 +100,6 @@ fun FlipCard(
         }
     }
 
-    // Keeps the compiler honest about unused context on some configurations.
-    context.packageName
 }
 
 /** Sentence shown on the front of a card. */
@@ -131,7 +131,6 @@ fun CardBack(
     vocab: List<Pair<String, String?>>,
     note: String?,
     pendingTranslationLabel: String,
-    onSpeak: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -163,6 +162,8 @@ fun CardBack(
         }
 
         if (vocab.isNotEmpty()) {
+            val keywordColor = MaterialTheme.colorScheme.tertiary
+            val meaningColor = MaterialTheme.colorScheme.onSurfaceVariant
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = stringResource(R.string.study_section_vocab),
@@ -171,7 +172,24 @@ fun CardBack(
                 )
                 vocab.forEach { (word, meaning) ->
                     Text(
-                        text = if (meaning.isNullOrBlank()) word else "$word — $meaning",
+                        text = buildAnnotatedString {
+                            withStyle(
+                                SpanStyle(
+                                    color = keywordColor,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            ) { append(word) }
+                            if (!meaning.isNullOrBlank()) {
+                                append("  —  ")
+                                withStyle(
+                                    SpanStyle(
+                                        color = meaningColor,
+                                        fontSize = 14.sp
+                                    )
+                                ) { append(meaning) }
+                            }
+                        },
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
@@ -186,7 +204,6 @@ fun CardBack(
             )
         }
 
-        onSpeak?.let { speak -> speak() }
     }
 }
 

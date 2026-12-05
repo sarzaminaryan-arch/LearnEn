@@ -9,6 +9,7 @@ import ir.laxipatem.lexiflash.domain.quiz.Quiz
 import ir.laxipatem.lexiflash.domain.quiz.QuizCard
 import ir.laxipatem.lexiflash.domain.quiz.QuizGenerator
 import ir.laxipatem.lexiflash.domain.quiz.QuizQuestion
+import ir.laxipatem.lexiflash.domain.unlock.UnlockPolicy
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -53,6 +54,7 @@ class QuizViewModel(
     private val container: AppContainer,
     private val deckId: Long,
     val partIndex: Int,
+    private val isFinalExam: Boolean = false,
     private val seed: Long = System.currentTimeMillis()
 ) : ViewModel() {
 
@@ -76,10 +78,23 @@ class QuizViewModel(
             runCatching {
                 val deck = container.decks.deck(deckId)
                     ?: throw IllegalStateException("deck-missing")
+                // A quiz is always confined to the current course level.
                 val partCards = container.decks.cardsOfPart(deckId, partIndex)
-                val otherCards = container.decks.cardsOfDeck(deckId)
-                    .filter { it.partIndex != partIndex }
-                deck.title to buildQuiz(partCards, otherCards)
+                val memoryDifficulty = if (!isFinalExam) {
+                    container.decks.cardsWithStateOfPart(deckId, partIndex)
+                        .mapNotNull { card ->
+                            val rememberedDifficulty = card.difficulty?.div(10.0)?.coerceIn(0.0, 1.0)
+                            val lapseSignal = ((card.lapses ?: 0) / 5.0).coerceIn(0.0, 1.0)
+                            val weighted = when {
+                                rememberedDifficulty == null -> if (lapseSignal > 0) lapseSignal else null
+                                else -> (rememberedDifficulty * 0.75 + lapseSignal * 0.25).coerceIn(0.0, 1.0)
+                            }
+                            weighted?.let { card.id to it }
+                        }.toMap()
+                } else {
+                    emptyMap()
+                }
+                deck.title to buildQuiz(partCards, emptyList(), memoryDifficulty)
             }.onSuccess { (title, quiz) ->
                 _uiState.value = QuizUiState(
                     isLoading = false,
@@ -138,7 +153,8 @@ class QuizViewModel(
                         partIndex = partIndex,
                         score = state.correctCount,
                         total = state.questions.size,
-                        takenAt = nowMs
+                        takenAt = nowMs,
+                        isFinalExam = isFinalExam
                     )
                 )
             }
@@ -147,7 +163,8 @@ class QuizViewModel(
 
     private fun buildQuiz(
         partCards: List<ir.laxipatem.lexiflash.data.db.CardEntity>,
-        otherCards: List<ir.laxipatem.lexiflash.data.db.CardEntity>
+        otherCards: List<ir.laxipatem.lexiflash.data.db.CardEntity>,
+        memoryDifficulty: Map<String, Double>
     ): Quiz {
         val toQuizCard = { card: ir.laxipatem.lexiflash.data.db.CardEntity ->
             QuizCard(
@@ -156,7 +173,9 @@ class QuizViewModel(
                 persian = card.persian,
                 ipa = card.ipa,
                 vocab = Converters.decodeVocab(card.vocabJson).map { it.word },
-                translatePending = card.translatePending
+                translatePending = card.translatePending,
+                topicId = card.topicId,
+                difficulty = memoryDifficulty[card.id] ?: card.difficulty
             )
         }
         return generator.generate(
@@ -164,7 +183,10 @@ class QuizViewModel(
             partIndex = partIndex,
             partCards = partCards.map(toQuizCard),
             otherCards = otherCards.map(toQuizCard),
-            seed = seed
+            seed = seed,
+            questionCount = if (isFinalExam) UnlockPolicy.FINAL_EXAM_QUESTION_COUNT else 10,
+            requiredTopicIds = if (isFinalExam) partCards.mapNotNull { it.topicId }.toSet() else emptySet(),
+            difficultyWeighted = !isFinalExam
         )
     }
 }

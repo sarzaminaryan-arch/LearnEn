@@ -11,33 +11,45 @@ text.
 
 ## Bundled sentence data
 
-The English and Persian sentences shipped in the bundled deck are derived from
-**Tatoeba**, a collection of example sentences and their translations contributed
-by volunteers.
+The bundled English–Persian course is **original educational content prepared for
+LexiFlash** from the project-provided source material. The course is organized in
+16 topics and eight learning levels. The source material is used under the
+Apache License, Version 2.0; the final course cards are distributed under the
+same licence.
 
-* Source: <https://tatoeba.org>
-* Licence: **CC BY 2.0 FR** (Creative Commons Attribution 2.0 France) for the
-  majority of the corpus, with a subset released under **CC0 1.0** (public domain
-  dedication).
-* Licence texts: <https://creativecommons.org/licenses/by/2.0/fr/>
-  and <https://creativecommons.org/publicdomain/zero/1.0/>
-* Per-sentence attribution: `docs/CREDITS.csv` in this repository lists the
-  Tatoeba sentence identifiers behind every generated card, so each sentence can
-  be traced back to its contributors.
+* Licence: **Apache-2.0**. See [LICENSE](LICENSE).
+* Provenance and exact duplicate review: `catalog/source_cards.json` and
+  `analysis/duplicate-audit.md`.
+* The application labels the material **“محتوای اختصاصی LexiFlash”** in About.
 
-### What "derived from" means here
+The catalogue build tool packages the reviewed course content. It does not
+retrieve or scrape Tatoeba, subtitles, transcripts, lyrics, books, or course
+books.
 
-The toolkit in `tools/` downloads the published Tatoeba exports, selects sentence
-pairs, and writes them into the app's deck format. Sentences are reproduced
-verbatim apart from trimming surrounding whitespace. Persian translations are the
-human translations contributed to Tatoeba; **no machine-translated text is used in
-the bundled deck**.
+### Downloadable catalogue decks
+
+The conversation, market, café, workplace, health, travel and small-talk decks in
+`catalog/decks/` are original educational material written for this project, paired
+with Persian translations and word-level glosses. They are released under
+**Apache-2.0**. Per-card records are listed in
+`docs/CREDITS.csv`. These are not copied from films, TV, talks or third-party
+course books.
+
+### Downloadable catalogue decks
+
+The conversation, market, café, workplace, health, travel and small-talk decks in
+`catalog/decks/` are original educational material written for this project, paired
+with Persian translations and word-level glosses. They are released under
+**Apache-2.0**. Per-card records are listed in
+`docs/CREDITS.csv`. These are not copied from films, TV, talks or third-party
+course books.
 
 ### What is *not* bundled
 
 No subtitle file, film dialogue, television transcript, TED talk transcript,
 lyrics, book excerpt or other copyrighted text is downloaded, scraped, stored or
-distributed by this project or by its tooling.
+distributed by this project or by its tooling. Learners may import files they
+already have for personal study; the app does not include or redistribute them.
 
 ---
 

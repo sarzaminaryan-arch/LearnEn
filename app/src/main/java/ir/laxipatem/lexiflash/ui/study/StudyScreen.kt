@@ -68,6 +68,7 @@ fun StudyScreen(
     deckId: Long,
     partIndex: Int,
     onStartQuiz: () -> Unit,
+    onStartFinalExam: () -> Unit,
     onBack: () -> Unit
 ) {
     val viewModel: StudyViewModel = viewModel(
@@ -93,6 +94,17 @@ fun StudyScreen(
     LaunchedEffect(settings.ttsSpeed) { tts.setSpeed(settings.ttsSpeed) }
 
     val ttsState by tts.state.collectAsStateWithLifecycle()
+    val levelName = when (partIndex) {
+        1 -> stringResource(R.string.level_a1)
+        2 -> stringResource(R.string.level_a2)
+        3 -> stringResource(R.string.level_b1)
+        4 -> stringResource(R.string.level_b2)
+        5 -> stringResource(R.string.level_c1)
+        6 -> stringResource(R.string.level_c2)
+        7 -> stringResource(R.string.level_slang)
+        8 -> stringResource(R.string.level_intimate)
+        else -> null
+    }
 
     Scaffold(
         topBar = {
@@ -101,7 +113,8 @@ fun StudyScreen(
                     Column {
                         Text(text = state.deckTitle, style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = stringResource(R.string.home_part_number, partIndex),
+                            text = levelName?.let { stringResource(R.string.home_level_label, it) }
+                                ?: stringResource(R.string.home_part_number, partIndex),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -126,6 +139,13 @@ fun StudyScreen(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            OutlinedButton(
+                onClick = onStartFinalExam,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            ) {
+                Text(stringResource(R.string.study_start_final_exam))
+            }
+
             when {
                 state.isLoading -> LoadingState()
 

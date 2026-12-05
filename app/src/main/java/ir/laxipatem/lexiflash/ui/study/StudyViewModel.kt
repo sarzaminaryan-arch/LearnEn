@@ -25,7 +25,8 @@ data class StudyCard(
     val vocab: List<VocabJson>,
     val note: String?,
     val pendingTranslation: Boolean,
-    val memory: CardMemory?
+    val memory: CardMemory?,
+    val topicId: String? = null
 )
 
 /** Predicted next interval shown on each rating button. */
@@ -180,6 +181,7 @@ class StudyViewModel(
         id = id,
         english = english,
         persian = persian,
+        topicId = topicId,
         ipa = ipa,
         vocab = Converters.decodeVocab(vocabJson),
         note = note,

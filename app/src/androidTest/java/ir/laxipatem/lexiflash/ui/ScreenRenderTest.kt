@@ -8,6 +8,7 @@ import ir.laxipatem.lexiflash.online.CatalogDefaults
 import ir.laxipatem.lexiflash.ui.home.CatalogScreen
 import ir.laxipatem.lexiflash.ui.importer.ImportScreen
 import ir.laxipatem.lexiflash.ui.theme.LexiFlashTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -74,6 +75,14 @@ class ScreenRenderTest {
             }
         }
         composeRule.waitForIdle()
+    }
+
+    @Test
+    fun bundledCatalog_isAvailableOfflineAndProvidesPreparedTranslations() {
+        val catalog = container.bundledCatalog
+        assertEquals(8, catalog.entries().size)
+        assertEquals("ممکن است منو را ببینم؟", catalog.translationFor("may I see the menu"))
+        assert(catalog.deck("at-a-cafe").isSuccess)
     }
 
     /** The shipped catalogue URL has to be one the fetcher will accept. */

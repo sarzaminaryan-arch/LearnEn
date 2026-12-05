@@ -2,6 +2,7 @@ package ir.laxipatem.lexiflash.importer
 
 import android.util.Log
 import ir.laxipatem.lexiflash.data.model.DeckJson
+import ir.laxipatem.lexiflash.data.model.VocabJson
 
 /**
  * Orchestrates the whole offline import pipeline: bytes in, previewable deck out.
@@ -40,7 +41,8 @@ class ImportService(
         val persian: String?,
         val startMs: Long?,
         val pendingTranslation: Boolean,
-        val machineTranslated: Boolean = false
+        val machineTranslated: Boolean = false,
+        val vocab: List<VocabJson> = emptyList()
     )
 
     /**
@@ -87,7 +89,8 @@ class ImportService(
                     english = split.first,
                     persian = split.second,
                     startMs = line.startMs,
-                    pendingTranslation = split.second.isNullOrBlank()
+                    pendingTranslation = split.second.isNullOrBlank(),
+                    vocab = CuratedVocabulary.forSentence(split.first)
                 )
             }
             Log.d(TAG, "single import parsed cards=${cards.size} format=${parser::class.simpleName}")
@@ -163,7 +166,8 @@ class ImportService(
                 english = english,
                 persian = if (useTranslation) persian else null,
                 startMs = pair.english.startMs,
-                pendingTranslation = !useTranslation
+                pendingTranslation = !useTranslation,
+                vocab = CuratedVocabulary.forSentence(english)
             )
         }
 
@@ -216,7 +220,8 @@ class ImportService(
                 persian = card.persian,
                 startMs = card.startMs ?: cues.getOrNull(index)?.startMs,
                 pendingTranslation = card.persian.isNullOrBlank(),
-                machineTranslated = false
+                machineTranslated = false,
+                vocab = card.vocab
             )
         }
     }

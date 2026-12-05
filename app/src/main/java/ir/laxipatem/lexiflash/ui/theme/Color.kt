@@ -15,6 +15,22 @@ import androidx.compose.ui.graphics.Color
  * every build, so a palette change that breaks a pair fails the build rather
  * than shipping unreadable text.
  */
+object CourseLevelColors {
+    private val light = listOf(
+        Color(0xFF1D4ED8), Color(0xFF0F766E), Color(0xFF15803D), Color(0xFFA16207),
+        Color(0xFFC2410C), Color(0xFFB91C1C), Color(0xFF6D28D9), Color(0xFF9F3E5C)
+    )
+    private val dark = listOf(
+        Color(0xFF93C5FD), Color(0xFF5EEAD4), Color(0xFF86EFAC), Color(0xFFFDE047),
+        Color(0xFFFDBA74), Color(0xFFFCA5A5), Color(0xFFC4B5FD), Color(0xFFFDA4AF)
+    )
+
+    fun accent(levelIndex: Int, isDark: Boolean): Color {
+        val palette = if (isDark) dark else light
+        return palette.getOrElse(levelIndex - 1) { palette.first() }
+    }
+}
+
 object BrandColors {
 
     /**
@@ -32,7 +48,7 @@ object BrandColors {
     val PrimaryBottom = Color(0xFF8A4A08)
 
     val PrimaryContainerLight = Color(0xFFFBEAD2)
-    val PrimaryContainerDark = Color(0xFF4A2A05)
+    val PrimaryContainerDark = Color(0xFF3A2C0E)
 
     /**
      * Warm clay used for highlights and the "machine translation" label.
@@ -46,7 +62,7 @@ object BrandColors {
     /** Darker clay that is safe for body-sized text on light surfaces. */
     val AccentInk = Color(0xFF8A3B29)
     val AccentContainerLight = Color(0xFFFAE3DC)
-    val AccentContainerDark = Color(0xFF4A1F16)
+    val AccentContainerDark = Color(0xFF2B2110)
 
     /**
      * A warm sand background rather than the usual near-white.
@@ -68,18 +84,14 @@ object BrandColors {
     val InkLight = Color(0xFF3B2A1A)
     val MutedLight = Color(0xFF6E5A47)
 
-    /**
-     * Dark mode keeps the warmth instead of going blue-grey: espresso brown
-     * surfaces with amber highlights, so the app does not change character
-     * between light and dark.
-     */
-    val BackgroundDark = Color(0xFF1A1310)
-    val SurfaceDark = Color(0xFF251B15)
-    val SurfaceRaisedDark = Color(0xFF3A2A1D)
-    val SurfaceEdgeDark = Color(0xFF120D0A)
+    /** Near-black dark surfaces with warm amber highlights and legible cream text. */
+    val BackgroundDark = Color(0xFF080705)
+    val SurfaceDark = Color(0xFF100F0B)
+    val SurfaceRaisedDark = Color(0xFF252014)
+    val SurfaceEdgeDark = Color(0xFF050402)
 
-    val InkDark = Color(0xFFF2E6D8)
-    val MutedDark = Color(0xFFBDA893)
+    val InkDark = Color(0xFFF5F0E6)
+    val MutedDark = Color(0xFFC3B99F)
 
     val ErrorLight = Color(0xFFB3261E)
     val ErrorDark = Color(0xFFF2B8B5)
@@ -91,5 +103,5 @@ object BrandColors {
 
     /** Colour of the soft drop shadow under a raised surface. */
     val ShadowLight = Color(0xFF8A6A3F)
-    val ShadowDark = Color(0xFF000000)
+    val ShadowDark = Color(0xFF00050C)
 }

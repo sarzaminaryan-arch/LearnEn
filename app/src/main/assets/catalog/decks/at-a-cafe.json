@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "title": "At a café",
+  "source_lang": "en",
+  "target_lang": "fa",
+  "license": "Apache-2.0",
+  "parts": [
+    {
+      "index": 1,
+      "cards": [
+        {
+          "id": "at--001",
+          "english": "Could I have a table by the window, please?",
+          "persian": "ممکن است لطفاً میزی کنار پنجره داشته باشم؟",
+          "vocab": [
+            {
+              "word": "table",
+              "meaning": "میز"
+            },
+            {
+              "word": "window",
+              "meaning": "پنجره"
+            }
+          ],
+          "difficulty": 0.108,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "at--002",
+          "english": "Is this seat taken?",
+          "persian": "کسی روی این صندلی نشسته؟",
+          "vocab": [
+            {
+              "word": "seat",
+              "meaning": "صندلی؛ جا"
+            }
+          ],
+          "difficulty": 0.116,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "at--003",
+          "english": "May I see the menu?",
+          "persian": "ممکن است منو را ببینم؟",
+          "vocab": [
+            {
+              "word": "menu",
+              "meaning": "منو؛ فهرست غذا"
+            }
+          ],
+          "difficulty": 0.124,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "at--004",
+          "english": "What do you recommend?",
+          "persian": "چه چیزی را پیشنهاد می‌کنید؟",
+          "vocab": [
+            {
+              "word": "recommend",
+              "meaning": "پیشنهاد کردن"
+            }
+          ],
+          "difficulty": 0.132,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "at--005",
+          "english": "I would like a cup of tea, please.",
+          "persian": "یک فنجان چای می‌خواهم، لطفاً.",
+          "vocab": [
+            {
+              "word": "cup",
+              "meaning": "فنجان"
+            }
+          ],
+          "difficulty": 0.14,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "cards": [
+        {
+          "id": "at--006",
+          "english": "Could I get that without sugar?",
+          "persian": "ممکن است آن را بدون شکر بدهید؟",
+          "vocab": [
+            {
+              "word": "without",
+              "meaning": "بدون"
+            },
+            {
+              "word": "sugar",
+              "meaning": "شکر"
+            }
+          ],
+          "difficulty": 0.148,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "at--007",
+          "english": "Is the soup vegetarian?",
+          "persian": "آیا سوپ گیاهی است؟",
+          "vocab": [
+            {
+              "word": "vegetarian",
+              "meaning": "گیاه‌خواری؛ گیاهی"
+            }
+          ],
+          "difficulty": 0.156,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "at--008",
+          "english": "Could we have some water for the table?",
+          "persian": "ممکن است کمی آب برای میز بیاورید؟",
+          "vocab": [
+            {
+              "word": "water",
+              "meaning": "آب"
+            }
+          ],
+          "difficulty": 0.164,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "at--009",
+          "english": "Excuse me, we are still waiting for our order.",
+          "persian": "ببخشید، هنوز منتظر سفارشمان هستیم.",
+          "vocab": [
+            {
+              "word": "waiting",
+              "meaning": "منتظر ماندن"
+            },
+            {
+              "word": "order",
+              "meaning": "سفارش"
+            }
+          ],
+          "difficulty": 0.172,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "at--010",
+          "english": "Everything tastes wonderful.",
+          "persian": "همه‌چیز طعم فوق‌العاده‌ای دارد.",
+          "vocab": [
+            {
+              "word": "tastes",
+              "meaning": "طعم دادن"
+            }
+          ],
+          "difficulty": 0.18,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cards": [
+        {
+          "id": "at--011",
+          "english": "Could I have the bill, please?",
+          "persian": "ممکن است صورت‌حساب را بیاورید؟",
+          "vocab": [
+            {
+              "word": "bill",
+              "meaning": "صورت‌حساب"
+            }
+          ],
+          "difficulty": 0.188,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A1"
+        },
+        {
+          "id": "at--012",
+          "english": "Can we pay separately?",
+          "persian": "می‌توانیم جداگانه حساب کنیم؟",
+          "vocab": [
+            {
+              "word": "separately",
+              "meaning": "جداگانه"
+            }
+          ],
+          "difficulty": 0.196,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "at--013",
+          "english": "Do you accept credit cards?",
+          "persian": "کارت اعتباری قبول می‌کنید؟",
+          "vocab": [
+            {
+              "word": "accept",
+              "meaning": "پذیرفتن"
+            },
+            {
+              "word": "credit",
+              "meaning": "اعتبار"
+            }
+          ],
+          "difficulty": 0.204,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "at--014",
+          "english": "Keep the change, please.",
+          "persian": "باقی پول برای خودتان؛ لطفاً.",
+          "vocab": [
+            {
+              "word": "change",
+              "meaning": "باقی پول؛ تغییر"
+            }
+          ],
+          "difficulty": 0.212,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "at--015",
+          "english": "Thank you for the lovely service.",
+          "persian": "ممنون بابت خدمات خوبتان.",
+          "vocab": [
+            {
+              "word": "service",
+              "meaning": "خدمات؛ سرویس"
+            }
+          ],
+          "difficulty": 0.22,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    }
+  ]
+}

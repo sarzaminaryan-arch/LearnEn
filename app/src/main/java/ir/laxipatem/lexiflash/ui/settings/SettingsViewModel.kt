@@ -62,8 +62,6 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun setTtsSpeed(speed: Float) = launch { container.settings.setTtsSpeed(speed) }
 
-    fun setUnlockAll(enabled: Boolean) = launch { container.settings.setUnlockAll(enabled) }
-
     /**
      * Stores a new catalogue URL, but only when it is a usable HTTPS address.
      * A rejected value leaves the previous one untouched.

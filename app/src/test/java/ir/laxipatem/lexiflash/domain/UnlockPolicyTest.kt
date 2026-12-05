@@ -8,129 +8,51 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Tests for the sequential part unlocking rules. */
 class UnlockPolicyTest {
+    private fun level(index: Int, seen: Int = 0, score: Int? = null) =
+        PartStatus(partIndex = index, cardCount = 500, seenCount = seen, bestScorePercent = score)
 
-    private fun part(index: Int, cards: Int = 10, seen: Int = 0, score: Int? = null) =
-        PartStatus(partIndex = index, cardCount = cards, seenCount = seen, bestScorePercent = score)
-
-    private fun complete(index: Int) = part(index, seen = 10, score = 95)
-
-    @Test
-    fun `part one is always open`() {
-        val access = UnlockPolicy.compute(listOf(part(1), part(2)), unlockAll = false)
-        assertEquals(PartAccess.OPEN, access[0])
-        assertEquals(PartAccess.LOCKED, access[1])
+    @Test fun `only first level starts open`() {
+        assertEquals(listOf(PartAccess.OPEN, PartAccess.LOCKED), UnlockPolicy.compute(listOf(level(1), level(2))))
     }
 
-    @Test
-    fun `passing a part opens the next one`() {
-        val access = UnlockPolicy.compute(listOf(complete(1), part(2)), unlockAll = false)
+    @Test fun `passing final exam opens next level without viewing every card`() {
+        val access = UnlockPolicy.compute(listOf(level(1, seen = 0, score = 83), level(2)))
         assertEquals(PartAccess.COMPLETED, access[0])
         assertEquals(PartAccess.OPEN, access[1])
     }
 
-    @Test
-    fun `studying everything without a quiz pass does not open the next part`() {
-        val access = UnlockPolicy.compute(
-            listOf(part(1, seen = 10, score = null), part(2)),
-            unlockAll = false
-        )
+    @Test fun `practice score below final exam threshold cannot unlock`() {
+        val access = UnlockPolicy.compute(listOf(level(1, score = 82), level(2)))
         assertEquals(PartAccess.OPEN, access[0])
         assertEquals(PartAccess.LOCKED, access[1])
     }
 
-    @Test
-    fun `a quiz pass without studying everything does not open the next part`() {
-        val access = UnlockPolicy.compute(
-            listOf(part(1, seen = 9, score = 100), part(2)),
-            unlockAll = false
-        )
-        assertEquals(PartAccess.LOCKED, access[1])
+    @Test fun `legacy unlock all flag never bypasses the exam`() {
+        val access = UnlockPolicy.compute(listOf(level(1), level(2)), unlockAll = true)
+        assertEquals(listOf(PartAccess.OPEN, PartAccess.LOCKED), access)
     }
 
-    @Test
-    fun `exactly eighty percent is enough`() {
-        val access = UnlockPolicy.compute(
-            listOf(part(1, seen = 10, score = 80), part(2)),
-            unlockAll = false
-        )
-        assertEquals(PartAccess.COMPLETED, access[0])
-        assertEquals(PartAccess.OPEN, access[1])
+    @Test fun `levels unlock sequentially`() {
+        val access = UnlockPolicy.compute(listOf(level(1, score = 83), level(2, score = 83), level(3)))
+        assertEquals(listOf(PartAccess.COMPLETED, PartAccess.COMPLETED, PartAccess.OPEN), access)
     }
 
-    @Test
-    fun `seventy nine percent is not enough`() {
-        val access = UnlockPolicy.compute(
-            listOf(part(1, seen = 10, score = 79), part(2)),
-            unlockAll = false
-        )
-        assertEquals(PartAccess.OPEN, access[0])
-        assertEquals(PartAccess.LOCKED, access[1])
+    @Test fun `input order does not affect results`() {
+        val expected = UnlockPolicy.compute(listOf(level(1, score = 83), level(2)))
+        assertEquals(expected, UnlockPolicy.compute(listOf(level(2), level(1, score = 83))))
     }
 
-    @Test
-    fun `unlock all opens every part`() {
-        val parts = listOf(part(1), part(2), part(3), part(4))
-        val access = UnlockPolicy.compute(parts, unlockAll = true)
-        assertTrue(access.none { it == PartAccess.LOCKED })
+    @Test fun `completion ratio remains an informational review metric`() {
+        assertEquals(0f, UnlockPolicy.completionRatio(level(1, seen = 0).copy(cardCount = 0)), 0f)
+        assertEquals(0.5f, UnlockPolicy.completionRatio(level(1, seen = 250)), 1e-6f)
     }
 
-    @Test
-    fun `unlocking is sequential and never skips a part`() {
-        val parts = listOf(complete(1), complete(2), part(3), part(4), complete(5))
-        val access = UnlockPolicy.compute(parts, unlockAll = false)
-        assertEquals(
-            listOf(
-                PartAccess.COMPLETED,
-                PartAccess.COMPLETED,
-                PartAccess.OPEN,
-                PartAccess.LOCKED,
-                PartAccess.LOCKED
-            ),
-            access
-        )
-    }
-
-    @Test
-    fun `parts are evaluated in index order regardless of input order`() {
-        val shuffled = listOf(complete(2), part(1), complete(3), part(8))
-        val ordered = listOf(part(1), complete(2), complete(3), part(8))
-        assertEquals(
-            UnlockPolicy.compute(ordered, false),
-            UnlockPolicy.compute(shuffled, false)
-        )
-    }
-
-    @Test
-    fun `an empty part never blocks progress`() {
-        val access = UnlockPolicy.compute(
-            listOf(part(1, cards = 0), part(2)),
-            unlockAll = false
-        )
-        assertEquals(PartAccess.OPEN, access[1])
-    }
-
-    @Test
-    fun `an empty deck returns no access entries`() {
-        assertTrue(UnlockPolicy.compute(emptyList(), unlockAll = false).isEmpty())
-    }
-
-    @Test
-    fun `completion ratio is clamped`() {
-        assertEquals(0f, UnlockPolicy.completionRatio(part(1, cards = 0, seen = 0)), 0f)
-        assertEquals(0.5f, UnlockPolicy.completionRatio(part(1, cards = 10, seen = 5)), 1e-6f)
-        assertEquals(1f, UnlockPolicy.completionRatio(part(1, cards = 10, seen = 30)), 1e-6f)
-    }
-
-    @Test
-    fun `the pass threshold is eighty percent`() {
-        assertEquals(80, UnlockPolicy.PASS_PERCENT)
-    }
-
-    @Test
-    fun `passed requires a positive card count`() {
-        assertFalse(UnlockPolicy.passed(part(1, cards = 0, seen = 0, score = 100)))
-        assertTrue(UnlockPolicy.passed(part(1, cards = 5, seen = 5, score = 100)))
+    @Test fun `final exam threshold represents twenty five of thirty`() {
+        assertEquals(30, UnlockPolicy.FINAL_EXAM_QUESTION_COUNT)
+        assertEquals(25, UnlockPolicy.FINAL_EXAM_PASS_COUNT)
+        assertEquals(83, UnlockPolicy.PASS_PERCENT)
+        assertFalse(UnlockPolicy.passed(level(1, score = 82)))
+        assertTrue(UnlockPolicy.passed(level(1, score = 83)))
     }
 }

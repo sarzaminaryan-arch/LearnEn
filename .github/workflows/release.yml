@@ -116,10 +116,25 @@ jobs:
           TARGET="${{ github.event.inputs.variant || 'both' }}"
           if [ "$TARGET" = "both" ]; then
             gradle :app:bundleOfflineRelease :app:assembleOfflineRelease \
-                   :app:bundleOnlineRelease :app:assembleOnlineRelease --stacktrace
+                   :app:bundleOnlineRelease :app:assembleOnlineRelease --stacktrace 2>&1 \
+              | tee "$RUNNER_TEMP/gradle-release.log"
           else
             CAPITALISED="$(echo "${TARGET:0:1}" | tr '[:lower:]' '[:upper:]')${TARGET:1}"
-            gradle ":app:bundle${CAPITALISED}Release" ":app:assemble${CAPITALISED}Release" --stacktrace
+            gradle ":app:bundle${CAPITALISED}Release" ":app:assemble${CAPITALISED}Release" --stacktrace 2>&1 \
+              | tee "$RUNNER_TEMP/gradle-release.log"
+          fi
+
+      - name: Surface Gradle failure details
+        if: failure()
+        run: |
+          set -euo pipefail
+          LOG="$RUNNER_TEMP/gradle-release.log"
+          if [ -f "$LOG" ]; then
+            grep -Ei '(^e: |^w: |FAILURE:|What went wrong:|Execution failed for task|Compilation error|Duplicate class|Could not resolve|No matching variant|^Caused by:|^\\* Exception is:)' "$LOG" \
+              | tail -n 100 \
+              | while IFS= read -r line; do echo "::error::$line"; done || true
+          else
+            echo '::error::Gradle log was not created before the build failed.'
           fi
 
       - name: Verify the offline release carries no INTERNET permission
@@ -230,7 +245,9 @@ jobs:
       - name: Upload APKs and bundles
         uses: actions/upload-artifact@v4
         with:
-          name: release-${{ github.ref_name }}
+          # Branch names can contain `/`, which artifact service rejects.
+          # Run number is stable, unique and safe for every ref.
+          name: lexiflash-${{ github.run_number }}
           path: |
             app/build/outputs/apk/release/*.apk
             app/build/outputs/apk/offline/release/*.apk

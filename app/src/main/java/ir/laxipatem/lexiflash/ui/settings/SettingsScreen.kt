@@ -195,21 +195,30 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.labelLarge
                         )
                         Text(
-                            text = String.format(java.util.Locale.US, "%.1fx", settings.ttsSpeed),
+                            text = String.format(java.util.Locale.US, "%.0f%%", settings.ttsSpeed * 100f),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
                     Slider(
                         value = settings.ttsSpeed,
                         onValueChange = { viewModel.setTtsSpeed(it) },
-                        valueRange = UserSettings.MIN_TTS_SPEED..UserSettings.MAX_TTS_SPEED
+                        valueRange = UserSettings.MIN_TTS_SPEED..UserSettings.MAX_TTS_SPEED,
+                        steps = 4
                     )
-                    SwitchRow(
-                        title = stringResource(R.string.settings_unlock_all),
-                        subtitle = stringResource(R.string.settings_unlock_all_desc),
-                        checked = settings.unlockAllParts,
-                        onCheckedChange = viewModel::setUnlockAll
+                    Text(
+                        text = stringResource(R.string.settings_tts_speed_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf(0.25f, 0.5f, 0.75f, 1.0f).forEach { speed ->
+                            ThemeChip(
+                                label = "${(speed * 100).toInt()}%",
+                                selected = kotlin.math.abs(settings.ttsSpeed - speed) < 0.03f,
+                                onClick = { viewModel.setTtsSpeed(speed) }
+                            )
+                        }
+                    }
                 }
             }
 

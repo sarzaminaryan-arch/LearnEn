@@ -69,6 +69,29 @@ jobs:
       - name: Unit tests
         run: gradle ":app:test${{ matrix.flavor == 'offline' && 'Offline' || 'Online' }}DebugUnitTest" --stacktrace
 
+      - name: Surface unit-test failure details
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          files = glob.glob('app/build/test-results/**/*.xml', recursive=True)
+          failures = 0
+          for path in files:
+              try:
+                  root = ET.parse(path).getroot()
+              except ET.ParseError:
+                  continue
+              for case in root.iter('testcase'):
+                  for failure in list(case):
+                      if failure.tag not in ('failure', 'error'):
+                          continue
+                      failures += 1
+                      message = (failure.get('message') or failure.text or '').replace('%', '%25').replace('\\r', '').replace('\\n', ' ')
+                      print(f"::error::[unit-test {case.get('classname')}.{case.get('name')}] {message}")
+          if not failures:
+              print('::error::Unit tests failed; no JUnit failure XML was found.')
+          PY
+
       - name: Verify offline Debug manifest has no network or storage permissions
         if: matrix.flavor == 'offline'
         run: |
@@ -165,6 +188,29 @@ jobs:
       - name: Unit tests
         run: gradle ":app:test${{ matrix.flavor == 'offline' && 'Offline' || 'Online' }}ReleaseUnitTest" --stacktrace
 
+      - name: Surface unit-test failure details
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          files = glob.glob('app/build/test-results/**/*.xml', recursive=True)
+          failures = 0
+          for path in files:
+              try:
+                  root = ET.parse(path).getroot()
+              except ET.ParseError:
+                  continue
+              for case in root.iter('testcase'):
+                  for failure in list(case):
+                      if failure.tag not in ('failure', 'error'):
+                          continue
+                      failures += 1
+                      message = (failure.get('message') or failure.text or '').replace('%', '%25').replace('\\r', '').replace('\\n', ' ')
+                      print(f"::error::[unit-test {case.get('classname')}.{case.get('name')}] {message}")
+          if not failures:
+              print('::error::Unit tests failed; no JUnit failure XML was found.')
+          PY
+
       - name: Verify offline Release manifest has no network or storage permissions
         if: matrix.flavor == 'offline'
         run: |
@@ -232,31 +278,9 @@ jobs:
       - name: Run deck tool tests
         run: python -m pytest tools -q
 
-      - name: Build a small deck from Tatoeba (network)
-        continue-on-error: true
-        timeout-minutes: 12
+      - name: Build and validate the original LexiFlash course
         run: |
-          python tools/build_deck.py \
-            --out build/generated/core_deck.json \
-            --credits build/generated/CREDITS.csv \
-            --cache-dir build/tatoeba \
-            --target-cards 3000 \
-            --parts 10
-          python tools/validate_deck.py build/generated/core_deck.json
-
-      - name: Note when the network build fell back to the sample deck
-        run: |
-          if [ ! -f build/generated/core_deck.json ]; then
-            echo "::warning::Tatoeba was unreachable; the app will use the bundled sample deck."
-          fi
-
-      - name: Upload the generated deck
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: generated-deck
-          path: |
-            build/generated/core_deck.json
-            build/generated/CREDITS.csv
-          if-no-files-found: ignore
-          retention-days: 30
+          python tools/build_catalog_decks.py
+          python tools/validate_deck.py --allow-small catalog/decks/lexiflash-course.json
+          python -m pytest tools/test_catalog.py -q
+          python tools/validate_deck.py --allow-small app/src/main/assets/content/core_deck.json

@@ -13,7 +13,8 @@ data class DeckJson(
     val sourceLang: String,
     val targetLang: String,
     val license: String,
-    val parts: List<DeckPartJson>
+    val parts: List<DeckPartJson>,
+    val topics: List<DeckTopicJson> = emptyList()
 ) {
     val cardCount: Int get() = parts.sumOf { it.cards.size }
 
@@ -23,6 +24,12 @@ data class DeckJson(
 data class DeckPartJson(
     val index: Int,
     val cards: List<DeckCardJson>
+)
+
+data class DeckTopicJson(
+    val id: String,
+    val title: String,
+    val titleEn: String
 )
 
 data class DeckCardJson(
@@ -36,7 +43,8 @@ data class DeckCardJson(
     val reviewed: Boolean,
     val source: String?,
     val license: String?,
-    val startMs: Long?
+    val startMs: Long?,
+    val topicId: String? = null
 )
 
 data class VocabJson(
@@ -52,7 +60,7 @@ class DeckValidationException(message: String) : Exception(message)
  * silently accepted, so a corrupt or hostile deck cannot exhaust memory.
  */
 object DeckSchema {
-    const val CURRENT_VERSION: Int = 1
+    const val CURRENT_VERSION: Int = 2
     const val MAX_CARDS: Int = 50_000
     const val MAX_PARTS: Int = 200
     const val MAX_TEXT_LENGTH: Int = 2_000
@@ -154,6 +162,33 @@ object DeckJsonCodec {
             )
         }
 
+        val rawTopics = root.array("topics")
+        if (version >= 2 && rawTopics.isNullOrEmpty()) {
+            throw DeckValidationException("Version 2 decks must declare at least one topic.")
+        }
+        val topics = rawTopics.orEmpty().mapIndexed { position, rawTopic ->
+            val obj = rawTopic as? JsonValue.Obj
+                ?: throw DeckValidationException("Topic ${position + 1} must be a JSON object.")
+            val id = obj.string("id")?.trim()?.takeIf { it.isNotEmpty() }
+                ?: throw DeckValidationException("Topic ${position + 1} is missing a non-empty id.")
+            val title = obj.string("title_fa")?.trim()?.takeIf { it.isNotEmpty() }
+                ?: obj.string("title")?.trim()?.takeIf { it.isNotEmpty() }
+                ?: id
+            val titleEn = obj.string("title_en")?.trim()?.takeIf { it.isNotEmpty() } ?: id
+            DeckTopicJson(id = id, title = title, titleEn = titleEn)
+        }
+        val topicIds = topics.map { it.id }
+        if (topicIds.distinct().size != topicIds.size) {
+            throw DeckValidationException("Topic ids must be unique.")
+        }
+        if (version >= 2) {
+            val declared = topicIds.toSet()
+            val unassigned = parts.flatMap { it.cards }.firstOrNull { it.topicId !in declared }
+            if (unassigned != null) {
+                throw DeckValidationException("Card \"${unassigned.id}\" is missing a valid topic_id.")
+            }
+        }
+
         val totalCards = parts.sumOf { it.cards.size }
         if (totalCards > DeckSchema.MAX_CARDS) {
             throw DeckValidationException(
@@ -173,7 +208,8 @@ object DeckJsonCodec {
             sourceLang = sourceLang,
             targetLang = targetLang,
             license = license,
-            parts = parts.sortedBy { it.index }
+            parts = parts.sortedBy { it.index },
+            topics = topics
         )
     }
 
@@ -245,6 +281,7 @@ object DeckJsonCodec {
         val source = raw.string("source")?.trim()?.takeIf { it.isNotEmpty() }
         val license = raw.string("license")?.trim()?.takeIf { it.isNotEmpty() }
         val startMs = raw.long("start_ms")?.takeIf { it >= 0 }
+        val topicId = raw.string("topic_id")?.trim()?.takeIf { it.isNotEmpty() }
 
         return DeckCardJson(
             id = id,
@@ -257,7 +294,8 @@ object DeckJsonCodec {
             reviewed = reviewed,
             source = source,
             license = license,
-            startMs = startMs
+            startMs = startMs,
+            topicId = topicId
         )
     }
 
@@ -269,6 +307,13 @@ object DeckJsonCodec {
         "source_lang" to JsonValue.of(deck.sourceLang),
         "target_lang" to JsonValue.of(deck.targetLang),
         "license" to JsonValue.of(deck.license),
+        "topics" to JsonValue.arr(deck.topics.map { topic ->
+            JsonValue.mapOfDefined(
+                "id" to JsonValue.of(topic.id),
+                "title_fa" to JsonValue.of(topic.title),
+                "title_en" to JsonValue.of(topic.titleEn)
+            )
+        }),
         "parts" to JsonValue.arr(
             deck.parts.map { part ->
                 JsonValue.mapOfDefined(
@@ -300,6 +345,7 @@ object DeckJsonCodec {
         "difficulty" to card.difficulty?.let { JsonValue.of(it) },
         "reviewed" to JsonValue.of(card.reviewed),
         "source" to card.source?.let { JsonValue.of(it) },
-        "license" to card.license?.let { JsonValue.of(it) }
+        "license" to card.license?.let { JsonValue.of(it) },
+        "topic_id" to card.topicId?.let { JsonValue.of(it) }
     )
 }
