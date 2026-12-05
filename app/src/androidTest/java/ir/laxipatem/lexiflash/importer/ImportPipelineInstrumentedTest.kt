@@ -76,6 +76,37 @@ class ImportPipelineInstrumentedTest {
     }
 
     @Test
+    fun generated_course_json_imports_with_original_stages_and_coexists_with_core_and_catalog() = runTest {
+        traced("generated-course-import-and-catalog-install") {
+            val courseJson = testContext.assets.open("catalog/decks/lexiflash-course.json")
+                .bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val imported = service.importSingleFile(
+                courseJson.toByteArray(Charsets.UTF_8),
+                "lexiflash-course.json",
+                "LexiFlash course"
+            ).getOrThrow()
+            assertEquals(8, imported.sourceDeck?.parts?.size)
+
+            val importedId = repository.saveDeckFromJson(courseJson).getOrThrow()
+            assertEquals(3_902, database.deckDao().cardCount(importedId))
+            assertEquals(8, database.deckDao().deckById(importedId)?.partCount)
+
+            repository.ensureCoreDeck().getOrThrow()
+            val core = repository.coreDeck() ?: error("core deck was not seeded")
+            assertEquals(3_902, database.deckDao().cardCount(core.id))
+
+            val catalogId = repository.saveCatalogDeck("lexiflash-course", courseJson).getOrThrow()
+            assertEquals(3_902, database.deckDao().cardCount(catalogId))
+            assertEquals("catalog install must not steal core cards", 3_902, database.deckDao().cardCount(core.id))
+            assertTrue(
+                "core and catalog decks must have disjoint Room card IDs",
+                database.deckDao().cardIdsOfDeck(core.id).toSet()
+                    .intersect(database.deckDao().cardIdsOfDeck(catalogId).toSet()).isEmpty()
+            )
+        }
+    }
+
+    @Test
     fun windows1256_bilingual_files_pair_and_save_even_when_persian_track_is_shorter() = runTest {
         traced("bilingual-windows-1256") {
             val english = fixture("english-pair.srt")
