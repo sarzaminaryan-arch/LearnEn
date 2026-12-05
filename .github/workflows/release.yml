@@ -116,10 +116,25 @@ jobs:
           TARGET="${{ github.event.inputs.variant || 'both' }}"
           if [ "$TARGET" = "both" ]; then
             gradle :app:bundleOfflineRelease :app:assembleOfflineRelease \
-                   :app:bundleOnlineRelease :app:assembleOnlineRelease --stacktrace
+                   :app:bundleOnlineRelease :app:assembleOnlineRelease --stacktrace 2>&1 \
+              | tee "$RUNNER_TEMP/gradle-release.log"
           else
             CAPITALISED="$(echo "${TARGET:0:1}" | tr '[:lower:]' '[:upper:]')${TARGET:1}"
-            gradle ":app:bundle${CAPITALISED}Release" ":app:assemble${CAPITALISED}Release" --stacktrace
+            gradle ":app:bundle${CAPITALISED}Release" ":app:assemble${CAPITALISED}Release" --stacktrace 2>&1 \
+              | tee "$RUNNER_TEMP/gradle-release.log"
+          fi
+
+      - name: Surface Gradle failure details
+        if: failure()
+        run: |
+          set -euo pipefail
+          LOG="$RUNNER_TEMP/gradle-release.log"
+          if [ -f "$LOG" ]; then
+            grep -E '(^e: |^> |FAILURE:|What went wrong:|Execution failed for task|Compilation error)' "$LOG" \
+              | tail -n 60 \
+              | while IFS= read -r line; do echo "::error::$line"; done
+          else
+            echo '::error::Gradle log was not created before the build failed.'
           fi
 
       - name: Verify the offline release carries no INTERNET permission
