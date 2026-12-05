@@ -29,15 +29,26 @@ def main() -> None:
     paths = sorted(glob.glob("dl/*/*"))
     if not paths:
         raise SystemExit("no artifacts found")
+    manifest = []
     for path in paths:
         blob = open(path, "rb").read()
         name = os.path.basename(path).replace(" ", "_")
         digest = hashlib.sha256(blob).hexdigest()
-        print(f"BEGIN {name} size={len(blob)} sha256={digest}", flush=True)
+        line = f"BEGIN {name} size={len(blob)} sha256={digest}"
+        print(line, flush=True)
+        manifest.append(line)
         for index, start in enumerate(range(0, len(blob), CHUNK)):
-            print(f"CHUNK {name} {index} {post_blob(blob[start:start + CHUNK])}", flush=True)
-        print(f"END {name}", flush=True)
-    print("EXPORT_DONE", flush=True)
+            chunk_line = f"CHUNK {name} {index} {post_blob(blob[start:start + CHUNK])}"
+            print(chunk_line, flush=True)
+            manifest.append(chunk_line)
+        manifest.append(f"END {name}")
+    manifest.append("EXPORT_DONE")
+    body = "export-apk manifest:" + chr(10) + chr(10) + "```" + chr(10) + chr(10).join(manifest) + chr(10) + "```"
+    subprocess.run(
+        ["gh", "api", f"repos/{REPO}/commits/{os.environ['GITHUB_SHA']}/comments", "-f", f"body={body}"],
+        check=True, capture_output=True, text=True,
+    )
+    print("MANIFEST_POSTED", flush=True)
 
 
 if __name__ == "__main__":
