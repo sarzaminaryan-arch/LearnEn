@@ -35,6 +35,15 @@ with Persian translations and word-level glosses. They are released under
 `docs/CREDITS.csv`. These are not copied from films, TV, talks or third-party
 course books.
 
+### Downloadable catalogue decks
+
+The conversation, market, café, workplace, health, travel and small-talk decks in
+`catalog/decks/` are original educational material written for this project, paired
+with Persian translations and word-level glosses. They are released under
+**Apache-2.0**. Per-card records are listed in
+`docs/CREDITS.csv`. These are not copied from films, TV, talks or third-party
+course books.
+
 ### What is *not* bundled
 
 No subtitle file, film dialogue, television transcript, TED talk transcript,

@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "title": "Work and meetings",
+  "source_lang": "en",
+  "target_lang": "fa",
+  "license": "Apache-2.0",
+  "parts": [
+    {
+      "index": 1,
+      "cards": [
+        {
+          "id": "wor-001",
+          "english": "Could we start the meeting in five minutes?",
+          "persian": "می‌توانیم جلسه را پنج دقیقهٔ دیگر شروع کنیم؟",
+          "vocab": [
+            {
+              "word": "meeting",
+              "meaning": "جلسه"
+            },
+            {
+              "word": "start",
+              "meaning": "شروع کردن"
+            }
+          ],
+          "difficulty": 0.108,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "wor-002",
+          "english": "I will share the notes after the call.",
+          "persian": "بعد از تماس، یادداشت‌ها را به اشتراک می‌گذارم.",
+          "vocab": [
+            {
+              "word": "share",
+              "meaning": "به اشتراک گذاشتن"
+            },
+            {
+              "word": "notes",
+              "meaning": "یادداشت‌ها"
+            }
+          ],
+          "difficulty": 0.116,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "wor-003",
+          "english": "Could you explain that point once more?",
+          "persian": "ممکن است آن نکته را یک بار دیگر توضیح دهید؟",
+          "vocab": [
+            {
+              "word": "explain",
+              "meaning": "توضیح دادن"
+            },
+            {
+              "word": "point",
+              "meaning": "نکته"
+            }
+          ],
+          "difficulty": 0.124,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "wor-004",
+          "english": "I agree with the main idea, but I have one question.",
+          "persian": "با ایدهٔ اصلی موافقم، اما یک سؤال دارم.",
+          "vocab": [
+            {
+              "word": "agree",
+              "meaning": "موافق بودن"
+            },
+            {
+              "word": "main",
+              "meaning": "اصلی"
+            }
+          ],
+          "difficulty": 0.132,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        },
+        {
+          "id": "wor-005",
+          "english": "Let us focus on the most urgent task first.",
+          "persian": "بیایید اول روی فوری‌ترین کار تمرکز کنیم.",
+          "vocab": [
+            {
+              "word": "focus",
+              "meaning": "تمرکز کردن"
+            },
+            {
+              "word": "urgent",
+              "meaning": "فوری"
+            }
+          ],
+          "difficulty": 0.14,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "cards": [
+        {
+          "id": "wor-006",
+          "english": "I may need a little more time to finish this.",
+          "persian": "شاید برای تمام کردن این کار کمی زمان بیشتر لازم داشته باشم.",
+          "vocab": [
+            {
+              "word": "finish",
+              "meaning": "تمام کردن"
+            }
+          ],
+          "difficulty": 0.148,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "wor-007",
+          "english": "Who is responsible for sending the final version?",
+          "persian": "چه کسی مسئول فرستادن نسخهٔ نهایی است؟",
+          "vocab": [
+            {
+              "word": "responsible",
+              "meaning": "مسئول"
+            },
+            {
+              "word": "final",
+              "meaning": "نهایی"
+            }
+          ],
+          "difficulty": 0.156,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        },
+        {
+          "id": "wor-008",
+          "english": "The latest figures are in the shared folder.",
+          "persian": "آخرین آمار در پوشهٔ مشترک است.",
+          "vocab": [
+            {
+              "word": "latest",
+              "meaning": "آخرین"
+            },
+            {
+              "word": "figures",
+              "meaning": "آمار؛ ارقام"
+            }
+          ],
+          "difficulty": 0.164,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        },
+        {
+          "id": "wor-009",
+          "english": "Could you give me feedback by Thursday?",
+          "persian": "ممکن است تا پنج‌شنبه بازخوردتان را به من بدهید؟",
+          "vocab": [
+            {
+              "word": "feedback",
+              "meaning": "بازخورد"
+            }
+          ],
+          "difficulty": 0.172,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        },
+        {
+          "id": "wor-010",
+          "english": "We should check the schedule before we decide.",
+          "persian": "بهتر است پیش از تصمیم‌گیری برنامه را بررسی کنیم.",
+          "vocab": [
+            {
+              "word": "schedule",
+              "meaning": "برنامهٔ زمانی"
+            },
+            {
+              "word": "decide",
+              "meaning": "تصمیم گرفتن"
+            }
+          ],
+          "difficulty": 0.18,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cards": [
+        {
+          "id": "wor-011",
+          "english": "I will take care of that and keep you updated.",
+          "persian": "من آن را پیگیری می‌کنم و شما را در جریان می‌گذارم.",
+          "vocab": [
+            {
+              "word": "take care of",
+              "meaning": "رسیدگی کردن به"
+            },
+            {
+              "word": "updated",
+              "meaning": "به‌روز؛ در جریان"
+            }
+          ],
+          "difficulty": 0.188,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        },
+        {
+          "id": "wor-012",
+          "english": "Could we move the deadline to next week?",
+          "persian": "می‌توانیم مهلت را به هفتهٔ آینده موکول کنیم؟",
+          "vocab": [
+            {
+              "word": "deadline",
+              "meaning": "مهلت نهایی"
+            }
+          ],
+          "difficulty": 0.196,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        },
+        {
+          "id": "wor-013",
+          "english": "That sounds useful; let us try it with the team.",
+          "persian": "مفید به نظر می‌رسد؛ بیایید آن را با گروه امتحان کنیم.",
+          "vocab": [
+            {
+              "word": "useful",
+              "meaning": "مفید"
+            },
+            {
+              "word": "team",
+              "meaning": "گروه؛ تیم"
+            }
+          ],
+          "difficulty": 0.204,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "wor-014",
+          "english": "I am available after lunch if you want to talk.",
+          "persian": "اگر بخواهید صحبت کنیم، بعد از ناهار وقت دارم.",
+          "vocab": [
+            {
+              "word": "available",
+              "meaning": "در دسترس؛ وقت‌دار"
+            }
+          ],
+          "difficulty": 0.212,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "A2"
+        },
+        {
+          "id": "wor-015",
+          "english": "Thanks for raising that issue early.",
+          "persian": "ممنون که آن موضوع را زود مطرح کردید.",
+          "vocab": [
+            {
+              "word": "raising",
+              "meaning": "مطرح کردن"
+            },
+            {
+              "word": "issue",
+              "meaning": "موضوع؛ مسئله"
+            }
+          ],
+          "difficulty": 0.22,
+          "reviewed": true,
+          "source": "original",
+          "license": "Apache-2.0",
+          "note": "B1"
+        }
+      ]
+    }
+  ]
+}
