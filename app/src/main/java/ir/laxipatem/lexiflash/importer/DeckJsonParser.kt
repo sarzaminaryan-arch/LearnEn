@@ -3,6 +3,7 @@ package ir.laxipatem.lexiflash.importer
 import ir.laxipatem.lexiflash.data.model.DeckJson
 import ir.laxipatem.lexiflash.data.model.DeckJsonCodec
 import ir.laxipatem.lexiflash.data.model.DeckValidationException
+import ir.laxipatem.lexiflash.data.model.JsonParser
 
 /**
  * Reads a deck.json document and flattens it into cues for the shared import
@@ -18,6 +19,24 @@ class DeckJsonParser : SubtitleParser {
         if (fileName.endsWith(".json", ignoreCase = true)) return true
         val trimmed = head.trimStart()
         return trimmed.startsWith("{") && trimmed.contains("\"parts\"")
+    }
+
+    /**
+     * True when [text] is a catalogue manifest rather than a deck.
+     *
+     * `catalog.json` lists decks and their download URLs; it carries no `parts`
+     * and no cards, so importing it as a deck can only fail. Detecting it up
+     * front lets the import screen say what to do instead of showing a generic
+     * validation error. See `docs/DECK_FORMAT.md`.
+     */
+    fun isCatalogManifest(text: String): Boolean {
+        val root = JsonParser.parseOrNull(text) ?: return false
+        if (root.array("parts") != null) return false
+        val listsDecks = root.array("decks") != null || root.array("courses") != null
+        val pointsAtDeck = root.string("url") != null ||
+            root.string("deck_url") != null ||
+            root.string("deck_path") != null
+        return listsDecks || pointsAtDeck
     }
 
     override fun parse(text: String): List<Cue> {

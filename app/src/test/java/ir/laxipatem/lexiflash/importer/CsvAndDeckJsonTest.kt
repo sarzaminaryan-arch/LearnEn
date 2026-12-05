@@ -3,6 +3,7 @@ package ir.laxipatem.lexiflash.importer
 import ir.laxipatem.lexiflash.data.model.DeckJsonCodec
 import ir.laxipatem.lexiflash.data.model.DeckValidationException
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -115,6 +116,44 @@ class CsvAndDeckJsonTest {
           ]
         }
     """.trimIndent()
+
+    @Test
+    fun `a catalogue manifest is recognised and not treated as a deck`() {
+        val catalog = """
+            {
+              "version": 1,
+              "decks": [
+                {
+                  "id": "lexiflash-course",
+                  "title": "LexiFlash course",
+                  "url": "https://example.invalid/deck.json",
+                  "card_count": 3902
+                }
+              ]
+            }
+        """.trimIndent()
+        assertTrue(DeckJsonParser().isCatalogManifest(catalog))
+        assertFalse(DeckJsonParser().isCatalogManifest(minimalDeck))
+        assertFalse(DeckJsonParser().isCatalogManifest("{broken"))
+        assertFalse(DeckJsonParser().isCatalogManifest("plain text, not json"))
+    }
+
+    @Test
+    fun `importing a catalogue manifest fails with the catalogue hint`() {
+        val catalog = """
+            { "version": 1, "decks": [ { "id": "d", "title": "T", "url": "https://example.invalid/x.json" } ] }
+        """.trimIndent()
+        val result = ImportService().importSingleFile(
+            catalog.toByteArray(),
+            "catalog.json",
+            "Fallback"
+        )
+        assertTrue(result.isFailure)
+        assertEquals(
+            ImportService.CATALOG_HINT,
+            result.exceptionOrNull()?.message
+        )
+    }
 
     @Test
     fun `deck json parses into the model`() {

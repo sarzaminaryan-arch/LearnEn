@@ -66,6 +66,9 @@ class ImportService(
 
             // A deck.json import keeps its own structure and title.
             if (parser is DeckJsonParser) {
+                if (parser.isCatalogManifest(text)) {
+                    throw IllegalArgumentException(CATALOG_HINT)
+                }
                 val cues = parser.parse(text)
                 val deck = parser.lastDeck
                     ?: throw IllegalArgumentException("The deck file could not be read.")
@@ -238,6 +241,14 @@ class ImportService(
     }
 
     companion object {
+        /**
+         * Shown when the user picks a catalogue manifest in the import flow: the
+         * file lists decks and their URLs, so there are no cards to read.
+         */
+        const val CATALOG_HINT: String =
+            "This is a catalogue file, not a deck. Open the Catalogue screen to " +
+                "install a course from it, or choose the actual deck.json file."
+
         private const val TAG = "LexiImport"
         private const val HEAD_CHARS = 4096
 

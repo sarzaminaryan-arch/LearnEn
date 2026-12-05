@@ -5,7 +5,10 @@ package ir.laxipatem.lexiflash.importer
  *
  * The rule, documented in `docs/DECISIONS.md`:
  * * For each English cue, every Persian cue is a candidate when the overlap
- *   covers at least [minOverlapFraction] of the English cue's duration.
+ *   covers at least [minOverlapFraction] of the **shorter** of the two cues.
+ *   Normalising against the shorter cue keeps a short Persian line that sits
+ *   entirely inside a long English line pairable; normalising against the
+ *   English duration alone silently dropped those pairs.
  * * Among candidates, the Persian cue with the largest overlap wins; ties go to
  *   the earlier Persian cue so the result is deterministic.
  * * One Persian cue **may** serve several English cues: subtitles frequently
@@ -74,7 +77,12 @@ class BilingualPairer(
             val candidateEnd = candidate.endMs ?: return@forEachIndexed
             if (!englishCue.overlaps(candidate)) return@forEachIndexed
             val overlap = minOf(englishEnd, candidateEnd) - maxOf(englishStart, candidateStart)
-            val fraction = overlap.toDouble() / englishDuration.toDouble()
+            // Normalise against the shorter cue: a short Persian line that sits
+            // fully inside a long English line is a complete translation, not a
+            // partial one, and must still clear the threshold.
+            val persianDuration = (candidateEnd - candidateStart).coerceAtLeast(1L)
+            val shorterDuration = minOf(englishDuration, persianDuration)
+            val fraction = overlap.toDouble() / shorterDuration.toDouble()
             if (fraction < minOverlapFraction) return@forEachIndexed
             if (overlap > bestOverlap) {
                 bestOverlap = overlap

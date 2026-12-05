@@ -30,7 +30,8 @@ class BilingualPairerTest {
     @Test
     fun `overlap above thirty percent pairs`() {
         val english = listOf(Cue(0L, 10_000L, "A rather long English line here."))
-        // 4s of a 10s span is 40% overlap.
+        // 4s of the 4s Persian cue is 100% of the shorter cue; it is also 40% of
+        // the English line, so either normalisation accepts the pair.
         val persian = listOf(Cue(6_000L, 10_000L, "یک جمله‌ی فارسی کوتاه."))
         val pairs = pairer.pair(english, persian)
         assertNotNull(pairs[0].persianText)
@@ -39,10 +40,46 @@ class BilingualPairerTest {
     @Test
     fun `overlap below thirty percent does not pair`() {
         val english = listOf(Cue(0L, 10_000L, "A rather long English line here."))
-        // 2s of a 10s span is 20% overlap.
-        val persian = listOf(Cue(8_000L, 10_000L, "یک جمله‌ی فارسی کوتاه."))
+        // 1s into a 5s Persian cue: 20% of the shorter cue, well below the rule.
+        val persian = listOf(Cue(9_000L, 14_000L, "یک جمله‌ی فارسی کوتاه."))
         val pairs = pairer.pair(english, persian)
         assertNull(pairs[0].persianText)
+    }
+
+    @Test
+    fun `a short persian cue inside a long english cue pairs`() {
+        // The English line runs 12s and the Persian line covers only 1s of it.
+        // Measured against the English duration that is 8%; measured against the
+        // shorter (Persian) cue it is a complete translation, which is what
+        // docs/DECISIONS.md specifies.
+        val english = listOf(Cue(0L, 12_000L, "A long English sentence with a short translation."))
+        val persian = listOf(Cue(1_000L, 2_000L, "ترجمه‌ی کوتاه."))
+        val pairs = pairer.pair(english, persian)
+        assertEquals("ترجمه‌ی کوتاه.", pairs[0].persianText)
+    }
+
+    @Test
+    fun `a long persian cue is measured on the shorter english cue`() {
+        // The Persian line runs 20s but only the last 0.5s of the 2s English
+        // line overlaps: 25% of the shorter cue, so it must stay unpaired.
+        val english = listOf(Cue(0L, 2_000L, "Short English line."))
+        val persian = listOf(Cue(1_500L, 20_000L, "یک خط فارسی بسیار بلند."))
+        assertNull(pairer.pair(english, persian)[0].persianText)
+    }
+
+    @Test
+    fun `a persian cue covering the whole english cue pairs`() {
+        // The Persian line is much longer than the English one but covers all of
+        // it; the shorter cue is 100% covered, so the pair is accepted and the
+        // reuse flag stops it from being written twice.
+        val english = listOf(
+            Cue(0L, 2_000L, "Short English line."),
+            Cue(2_100L, 4_000L, "Another short line.")
+        )
+        val persian = listOf(Cue(0L, 20_000L, "یک خط فارسی بسیار بلند."))
+        val pairs = pairer.pair(english, persian)
+        assertEquals("یک خط فارسی بسیار بلند.", pairs[0].persianText)
+        assertTrue(pairs[1].reused)
     }
 
     @Test
@@ -115,7 +152,8 @@ class BilingualPairerTest {
     fun `overlap fraction is configurable`() {
         val strict = BilingualPairer(minOverlapFraction = 0.9)
         val english = listOf(Cue(0L, 10_000L, "A rather long English line here."))
-        val persian = listOf(Cue(0L, 5_000L, "یک جمله‌ی فارسی کوتاه."))
-        assertNull("50 percent overlap should fail a 90 percent rule", strict.pair(english, persian)[0].persianText)
+        // Overlap 5s of a 10s shorter cue is 50%, below a 90% rule.
+        val persian = listOf(Cue(5_000L, 25_000L, "یک جمله‌ی فارسی کوتاه."))
+        assertNull("50 percent of the shorter cue should fail a 90 percent rule", strict.pair(english, persian)[0].persianText)
     }
 }
