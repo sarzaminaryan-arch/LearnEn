@@ -210,10 +210,11 @@ class CsvAndDeckJsonTest {
 
     @Test
     fun `deck json round trips content revision without changing schema revision`() {
-        val deck = DeckJsonCodec.parse(minimalDeck.replace("\"version\": 1,", "\"version\": 2,\n  \"content_version\": 7,"))
+        val document = minimalDeck.replace("\"version\": 1,", "\"version\": 1,\n  \"content_version\": 7,")
+        val deck = DeckJsonCodec.parse(document)
         val written = DeckJsonCodec.toJson(deck).toJsonString()
         val reparsed = DeckJsonCodec.parse(written)
-        assertEquals(2, reparsed.version)
+        assertEquals(1, reparsed.version)
         assertEquals(7, reparsed.contentVersion)
     }
 
