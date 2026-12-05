@@ -87,12 +87,7 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
         decks to selected
     }
 
-    private val partsFlow = combine(
-        deckListAndSelection,
-        container.settings.settings.map { it.unlockAllParts }
-    ) { (_, selected), unlockAll ->
-        selected to unlockAll
-    }.flatMapLatest { (selected, unlockAll) ->
+    private val partsFlow = deckListAndSelection.flatMapLatest { (_, selected) ->
         if (selected == null) {
             flowOf(emptyList())
         } else {
@@ -100,7 +95,7 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
                 container.decks.partSummaries(selected.id),
                 quizScoresFlow(selected.id)
             ) { summaries, scores ->
-                buildPartModels(summaries, scores, unlockAll)
+                buildPartModels(summaries, scores)
             }
         }
     }
@@ -139,14 +134,13 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch { container.decks.ensureCoreDeck() }
     }
 
-    /** Wraps the suspend score lookup so it can be combined with a Flow. */
+    /** Observes final-exam best scores so a passing result opens the next level immediately. */
     private fun quizScoresFlow(deckId: Long): kotlinx.coroutines.flow.Flow<Map<Int, Int?>> =
-        kotlinx.coroutines.flow.flow { emit(container.decks.bestQuizScores(deckId)) }
+        container.decks.observeBestQuizScores(deckId)
 
     private fun buildPartModels(
         summaries: List<ir.laxipatem.lexiflash.data.db.PartSummary>,
-        scores: Map<Int, Int?>,
-        unlockAll: Boolean
+        scores: Map<Int, Int?>
     ): List<PartUiModel> {
         val statuses = summaries.map { summary ->
             UnlockPolicy.PartStatus(
@@ -156,7 +150,7 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
                 bestScorePercent = scores[summary.partIndex]
             )
         }
-        val access = UnlockPolicy.compute(statuses, unlockAll)
+        val access = UnlockPolicy.compute(statuses)
         return summaries.mapIndexed { index, summary ->
             PartUiModel(
                 index = summary.partIndex,

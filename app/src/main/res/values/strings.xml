@@ -41,8 +41,17 @@
     <string name="home_imported_deck">Imported deck</string>
     <string name="home_open_deck">Open deck</string>
     <string name="home_progress_label">%1$d of %2$d cards seen</string>
-    <string name="home_parts_title">Parts</string>
+    <string name="home_parts_title">Levels</string>
     <string name="home_part_number">Part %1$d</string>
+    <string name="home_level_label">Level %1$s</string>
+    <string name="level_a1">A1</string>
+    <string name="level_a2">A2</string>
+    <string name="level_b1">B1</string>
+    <string name="level_b2">B2</string>
+    <string name="level_c1">C1</string>
+    <string name="level_c2">C2</string>
+    <string name="level_slang">Slang</string>
+    <string name="level_intimate">Intimate</string>
     <string name="home_part_summary">%1$d cards · %2$d seen</string>
     <string name="home_part_locked_desc">Locked. Finish the previous part and pass its quiz to unlock.</string>
     <string name="home_part_open_desc">Unlocked and ready to study.</string>
@@ -70,8 +79,9 @@
     <string name="study_section_note">Note</string>
     <string name="study_finished_title">Part finished</string>
     <string name="study_finished_body">You reviewed every card in this part. Take the quiz to unlock the next part.</string>
-    <string name="study_start_quiz">Start quiz</string>
-    <string name="study_back_to_parts">Back to parts</string>
+    <string name="study_start_quiz">10-question practice</string>
+    <string name="study_start_final_exam">30-question final exam</string>
+    <string name="study_back_to_parts">Back to levels</string>
 
     <!-- Rating buttons -->
     <string name="rating_again">Again</string>
@@ -103,12 +113,13 @@
     <string name="quiz_result_title">Quiz result</string>
     <string name="quiz_result_score">%1$d of %2$d correct</string>
     <string name="quiz_result_percent">%1$d%%</string>
-    <string name="quiz_result_passed">Nice work. The next part is now unlocked.</string>
-    <string name="quiz_result_not_passed">You need %1$d%% to unlock the next part. You can retry as often as you like.</string>
-    <string name="quiz_result_next_part">Go to next part</string>
+    <string name="quiz_result_passed">Nice work. The next level is now unlocked.</string>
+    <string name="quiz_result_not_passed">Get at least %1$d of 30 answers correct to unlock the next level. Attempts are unlimited.</string>
+    <string name="quiz_practice_complete">The 10-question practice is complete. Practice never unlocks a level.</string>
+    <string name="quiz_result_next_part">Go to next level</string>
     <string name="quiz_result_retry">Retry quiz</string>
-    <string name="quiz_result_back">Back to parts</string>
-    <string name="quiz_result_last_part">This is the last part of the deck.</string>
+    <string name="quiz_result_back">Back to levels</string>
+    <string name="quiz_result_last_part">This is the last level of the course.</string>
 
     <!-- Review -->
     <string name="review_title">Review</string>
@@ -153,8 +164,7 @@
     <string name="settings_daily_goal">Daily goal</string>
     <string name="settings_daily_goal_desc">Cards to review each day.</string>
     <string name="settings_tts_speed">Speech speed</string>
-    <string name="settings_unlock_all">Unlock all parts</string>
-    <string name="settings_unlock_all_desc">Skip the quiz requirement and open every part of every deck.</string>
+    <string name="settings_tts_speed_desc">Choose 25% or 50% for slower, clearer listening. This affects both study and review cards.</string>
     <string name="settings_section_online">Online features</string>
     <string name="settings_catalog_url">Catalogue URL</string>
     <string name="settings_catalog_url_desc">HTTPS address of the catalogue file.</string>
@@ -195,7 +205,7 @@
     <string name="import_no_cards">No usable sentences were found in this file.</string>
     <string name="import_machine_translated">Machine translation</string>
     <string name="import_translate_cta">Translate missing Persian with ML Kit</string>
-    <string name="import_translate_consent">Translation runs on your device. The matching language model (about 30 MB) is downloaded once, and only when you ask for it.</string>
+    <string name="import_translate_consent">Exact matches from the bundled catalogue are filled with prepared translations. The remaining sentences use ML Kit only if you tap this button; its model (about 30 MB) downloads only with your consent.</string>
     <string name="import_translate_running">Translating…</string>
     <string name="import_translate_done">%1$d cards translated</string>
     <string name="import_translate_failed">Translation could not be completed.</string>
@@ -212,6 +222,7 @@
     <string name="catalog_downloading">Downloading…</string>
     <string name="catalog_loading">Loading the catalogue…</string>
     <string name="catalog_offline_note">This build has no network access. Online features are available in the online build only.</string>
+    <string name="catalog_bundled_note">These decks are included with the app and can be installed without internet.</string>
 
     <!-- TTS -->
     <string name="tts_unavailable">English speech is not installed on this device.</string>
@@ -226,16 +237,15 @@
     <!-- About -->
     <string name="about_title">About</string>
     <string name="about_app_section">About this app</string>
-    <string name="about_body">LexiFlash Persian teaches English through sentence-level flashcards, quizzes and spaced repetition. The core deck is built from openly licensed Tatoeba sentences paired with human translations.</string>
+    <string name="about_body">LexiFlash teaches English with sentence flashcards, quizzes and spaced repetition.</string>
     <string name="about_disclaimer">Not affiliated with TED, Interstellar or any rights holder.</string>
-    <string name="about_data_section">Data and attribution</string>
-    <string name="about_tatoeba">Tatoeba</string>
-    <string name="about_tatoeba_body">Example sentences come from Tatoeba (https://tatoeba.org), used under CC BY 2.0 FR and, for part of the corpus, CC0 1.0. Translations were contributed by Tatoeba volunteers.</string>
+    <string name="about_data_section">Course content</string>
+    <string name="about_tatoeba">LexiFlash original content</string>
+    <string name="about_tatoeba_body">Original LexiFlash content across 16 topics and eight levels, released under Apache-2.0.</string>
     <string name="about_licenses_section">Open source licenses</string>
     <string name="about_licenses_body">This app is licensed under the Apache License 2.0. It uses AndroidX, Jetpack Compose, Room, Kotlin, kotlinx.coroutines and DataStore, all under the Apache License 2.0. The online build also uses ML Kit from Google, under the Google APIs Terms of Service.</string>
     <string name="about_privacy">Privacy</string>
     <string name="about_privacy_body">No analytics, no advertising and no tracking. Study data never leaves your device. The offline build has no network permission at all.</string>
-    <string name="about_open_tatoeba">Open tatoeba.org</string>
     <string name="crash_report_open">View last crash report</string>
     <string name="crash_report_title">Last crash report</string>
     <string name="crash_report_empty">No crash has been recorded.</string>

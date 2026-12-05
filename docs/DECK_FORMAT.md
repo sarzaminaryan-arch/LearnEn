@@ -16,11 +16,14 @@ device.
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "title": "LexiFlash English–Persian core deck",
   "source_lang": "en",
   "target_lang": "fa",
-  "license": "CC BY 2.0 FR / CC0 1.0",
+  "license": "Apache-2.0",
+  "topics": [
+    { "id": "greetings", "title_fa": "سلام و آشنایی", "title_en": "Greetings and introductions" }
+  ],
   "parts": [
     { "index": 1, "cards": [ /* … */ ] }
   ]
@@ -29,11 +32,12 @@ device.
 
 | Field | Type | Required | Rules |
 |---|---|---|---|
-| `version` | integer | yes | Currently `1`. A document with a higher number is rejected so an old app never half-imports a newer deck. |
+| `version` | integer | yes | Current schema is `2`; a document with a higher number is rejected. Version 2 adds topic metadata and card-to-topic references. |
 | `title` | string | yes | 1–200 characters after trimming. Used as the deck name. |
 | `source_lang` | string | yes | Must be `"en"`. |
 | `target_lang` | string | yes | Must be `"fa"`. |
 | `license` | string | yes | Free text, shown in the deck details. Empty is permitted. |
+| `topics` | array | version 2 | Topic objects with a stable `id`, Persian `title_fa`, and English `title_en`. Each card in a v2 deck references one topic. |
 | `parts` | array | yes | 1–200 objects, indices unique and contiguous starting at 1. |
 
 ### Why `license` is required
@@ -61,8 +65,9 @@ always satisfies it.
 
 ```json
 {
-  "id": "tat-1234-5678",
+  "id": "a1-transport-001",
   "english": "The train leaves at seven in the evening.",
+  "topic_id": "transport",
   "persian": "قطار ساعت هفت عصر حرکت می‌کند.",
   "ipa": "ðə tɹeɪn liːvz ət ˈsɛvən ɪn ði ˈiːvnɪŋ",
   "vocab": [{ "word": "train", "meaning": "قطار" }],
@@ -70,14 +75,15 @@ always satisfies it.
   "difficulty": 0.12,
   "start_ms": 1500,
   "reviewed": true,
-  "source": "tatoeba",
-  "license": "CC BY 2.0 FR"
+  "source": "original",
+  "license": "Apache-2.0"
 }
 ```
 
 | Field | Type | Required | Rules |
 |---|---|---|---|
 | `id` | string | yes | Non-empty, ≤128 characters, unique across the whole deck. Stable across versions, so review history survives a deck upgrade. |
+| `topic_id` | string or null | version 2 | Stable id of a declared topic; used to balance final exams across topics. |
 | `english` | string | yes | 1–2000 characters. |
 | `persian` | string or null | no | When null or blank, the card is *pending*: it can still be studied as a cloze but quizzes skip it until translated. |
 | `ipa` | string or null | no | International Phonetic Alphabet transcription of the English sentence. Hidden when absent. |
@@ -86,7 +92,7 @@ always satisfies it.
 | `difficulty` | number or null | no | `0.0` to `1.0`. Used only for ordering the deck; the app does not adapt to it. |
 | `start_ms` | integer or null | no | Original timestamp when the source had timing. Preserved on round trips. |
 | `reviewed` | boolean | no | Defaults to `false`. A `true` value means the translation was checked by a human. |
-| `source` | string or null | no | Provenance, for example `"tatoeba"` or `"original"`. |
+| `source` | string or null | no | Provenance, for example `"original"` or a project source reference. |
 | `license` | string or null | no | Per-card licence when it differs from the deck-level one. |
 
 ### Unknown fields

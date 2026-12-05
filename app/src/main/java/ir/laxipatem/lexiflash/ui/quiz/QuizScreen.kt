@@ -71,13 +71,14 @@ fun QuizScreen(
     container: AppContainer,
     deckId: Long,
     partIndex: Int,
+    isFinalExam: Boolean = false,
     onFinished: (score: Int, total: Int) -> Unit,
     onBack: () -> Unit
 ) {
     val viewModel: QuizViewModel = viewModel(
-        key = "quiz-$deckId-$partIndex",
+        key = "quiz-$deckId-$partIndex-$isFinalExam",
         factory = ViewModelFactories.containerFactory(container) {
-            QuizViewModel(it, deckId, partIndex)
+            QuizViewModel(it, deckId, partIndex, isFinalExam)
         }
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()

@@ -37,8 +37,12 @@ def deep_check(deck: dict) -> List[str]:
     """
     problems: List[str] = []
 
-    if deck.get("version", 0) > 1:
-        problems.append(f"version {deck['version']} is newer than the app supports (1)")
+    if deck.get("version", 0) > 2:
+        problems.append(f"version {deck['version']} is newer than the app supports (2)")
+
+    topic_ids = {topic.get("id") for topic in deck.get("topics", []) if isinstance(topic, dict)}
+    if deck.get("version", 1) >= 2 and not topic_ids:
+        problems.append("version 2 decks must declare at least one topic")
 
     parts = deck.get("parts", [])
     if len(parts) > MAX_PARTS:
@@ -60,6 +64,9 @@ def deep_check(deck: dict) -> List[str]:
                 value = card.get(field)
                 if value is not None and len(value) > MAX_TEXT_LENGTH:
                     problems.append(f"card {card_id!r} field {field} exceeds {MAX_TEXT_LENGTH} characters")
+            topic_id = card.get("topic_id")
+            if deck.get("version", 1) >= 2 and topic_id not in topic_ids:
+                problems.append(f"card {card_id!r} references unknown topic {topic_id!r}")
             vocab = card.get("vocab", [])
             if len(vocab) > MAX_VOCAB_PER_CARD:
                 problems.append(f"card {card_id!r} has {len(vocab)} vocab entries (max {MAX_VOCAB_PER_CARD})")

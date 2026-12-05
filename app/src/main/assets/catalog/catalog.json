@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "decks": [
+    {
+      "id": "lexiflash-course",
+      "title": "دورهٔ کامل انگلیسی–فارسی LexiFlash",
+      "description": "۱۶ موضوع، هشت مرحله و محتوای اختصاصی LexiFlash.",
+      "url": "https://raw.githubusercontent.com/sarzaminaryan-arch/LearnEn/main/catalog/decks/lexiflash-course.json",
+      "card_count": 3902
+    }
+  ]
+}

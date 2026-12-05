@@ -50,12 +50,14 @@ fun QuizResultScreen(
     partIndex: Int,
     score: Int,
     total: Int,
+    isFinalExam: Boolean = false,
     onRetry: () -> Unit,
     onNextPart: () -> Unit,
     onBack: () -> Unit
 ) {
     val percent = if (total <= 0) 0 else (score * 100) / total
-    val passed = percent >= UnlockPolicy.PASS_PERCENT
+    val passed = isFinalExam && total == UnlockPolicy.FINAL_EXAM_QUESTION_COUNT &&
+        score >= UnlockPolicy.FINAL_EXAM_PASS_COUNT
 
     var partCount by remember { mutableStateOf(0) }
     LaunchedEffect(deckId) {
@@ -95,9 +97,10 @@ fun QuizResultScreen(
             )
             Text(
                 text = when {
+                    !isFinalExam -> stringResource(R.string.quiz_practice_complete)
                     passed && hasNextPart -> stringResource(R.string.quiz_result_passed)
                     passed -> stringResource(R.string.quiz_result_last_part)
-                    else -> stringResource(R.string.quiz_result_not_passed, UnlockPolicy.PASS_PERCENT)
+                    else -> stringResource(R.string.quiz_result_not_passed, UnlockPolicy.FINAL_EXAM_PASS_COUNT)
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

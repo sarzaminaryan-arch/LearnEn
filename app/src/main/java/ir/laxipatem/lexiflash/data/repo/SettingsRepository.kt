@@ -27,13 +27,12 @@ enum class AppLanguage(val tag: String) { PERSIAN("fa"), ENGLISH("en") }
  * the UI can render from a single state object.
  */
 data class UserSettings(
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val dynamicColor: Boolean = true,
+    val themeMode: ThemeMode = ThemeMode.LIGHT,
+    val dynamicColor: Boolean = false,
     val language: AppLanguage = AppLanguage.PERSIAN,
     val persianDigits: Boolean = false,
     val dailyGoal: Int = DEFAULT_DAILY_GOAL,
-    val ttsSpeed: Float = 1.0f,
-    val unlockAllParts: Boolean = false,
+    val ttsSpeed: Float = 0.5f,
     val catalogUrl: String = CatalogDefaults.DEFAULT_CATALOG_URL,
     val importDisclaimerAccepted: Boolean = false,
     val coreDeckVersion: Int = 0
@@ -42,7 +41,9 @@ data class UserSettings(
         const val DEFAULT_DAILY_GOAL = 20
         const val MIN_DAILY_GOAL = 5
         const val MAX_DAILY_GOAL = 200
-        const val MIN_TTS_SPEED = 0.5f
+        // Speech-rate settings below Android's old 0.5x floor are useful for
+        // language learners and are supported by the platform TTS API.
+        const val MIN_TTS_SPEED = 0.25f
         const val MAX_TTS_SPEED = 1.5f
     }
 }
@@ -66,7 +67,6 @@ class SettingsRepository(private val context: Context) {
         val PERSIAN_DIGITS = booleanPreferencesKey("persian_digits")
         val DAILY_GOAL = intPreferencesKey("daily_goal")
         val TTS_SPEED = intPreferencesKey("tts_speed_milli")
-        val UNLOCK_ALL = booleanPreferencesKey("unlock_all")
         val CATALOG_URL = stringPreferencesKey("catalog_url")
         val DISCLAIMER = booleanPreferencesKey("import_disclaimer_accepted")
         val CORE_VERSION = intPreferencesKey("core_deck_version")
@@ -84,8 +84,8 @@ class SettingsRepository(private val context: Context) {
             UserSettings(
                 themeMode = preferences[Keys.THEME]?.let { raw ->
                     ThemeMode.entries.firstOrNull { it.name == raw }
-                } ?: ThemeMode.SYSTEM,
-                dynamicColor = preferences[Keys.DYNAMIC_COLOR] ?: true,
+                } ?: ThemeMode.LIGHT,
+                dynamicColor = preferences[Keys.DYNAMIC_COLOR] ?: false,
                 language = preferences[Keys.LANGUAGE]?.let { raw ->
                     AppLanguage.entries.firstOrNull { it.tag == raw }
                 } ?: AppLanguage.PERSIAN,
@@ -93,7 +93,6 @@ class SettingsRepository(private val context: Context) {
                 dailyGoal = (preferences[Keys.DAILY_GOAL] ?: UserSettings.DEFAULT_DAILY_GOAL)
                     .coerceIn(UserSettings.MIN_DAILY_GOAL, UserSettings.MAX_DAILY_GOAL),
                 ttsSpeed = (preferences[Keys.TTS_SPEED] ?: 1000) / 1000f,
-                unlockAllParts = preferences[Keys.UNLOCK_ALL] ?: false,
                 catalogUrl = preferences[Keys.CATALOG_URL] ?: CatalogDefaults.DEFAULT_CATALOG_URL,
                 importDisclaimerAccepted = preferences[Keys.DISCLAIMER] ?: false,
                 coreDeckVersion = preferences[Keys.CORE_VERSION] ?: 0
@@ -118,8 +117,6 @@ class SettingsRepository(private val context: Context) {
         val clamped = speed.coerceIn(UserSettings.MIN_TTS_SPEED, UserSettings.MAX_TTS_SPEED)
         it[Keys.TTS_SPEED] = (clamped * 1000).toInt()
     }
-
-    suspend fun setUnlockAll(enabled: Boolean) = edit { it[Keys.UNLOCK_ALL] = enabled }
 
     suspend fun setCatalogUrl(url: String) = edit { it[Keys.CATALOG_URL] = url.trim() }
 

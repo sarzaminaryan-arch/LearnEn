@@ -54,11 +54,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
         decks.firstOrNull { it.isCore } ?: decks.firstOrNull()
     }
 
-    private val partsFlow = combine(
-        selectedDeck,
-        container.settings.settings.map { it.unlockAllParts }
-    ) { deck, unlockAll -> deck to unlockAll }
-        .flatMapLatest { (deck, unlockAll) ->
+    private val partsFlow = selectedDeck.flatMapLatest { deck ->
             if (deck == null) {
                 flowOf(emptyList())
             } else {
@@ -74,7 +70,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
                             bestScorePercent = scores[summary.partIndex]
                         )
                     }
-                    val access = UnlockPolicy.compute(statuses, unlockAll)
+                    val access = UnlockPolicy.compute(statuses)
                     summaries.mapIndexed { index, summary ->
                         PartUiModel(
                             index = summary.partIndex,
@@ -89,7 +85,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
         }
 
     private fun quizScoresFlow(deckId: Long): kotlinx.coroutines.flow.Flow<Map<Int, Int?>> =
-        flow { emit(container.decks.bestQuizScores(deckId)) }
+        container.decks.observeBestQuizScores(deckId)
 
     val uiState: StateFlow<ProgressUiState> = combine(
         partsFlow,

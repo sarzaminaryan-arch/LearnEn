@@ -41,8 +41,17 @@
     <string name="home_imported_deck">دسته‌ی ایمپورت‌شده</string>
     <string name="home_open_deck">باز کردن دسته</string>
     <string name="home_progress_label">%1$d از %2$d کارت دیده شده</string>
-    <string name="home_parts_title">بخش‌ها</string>
+    <string name="home_parts_title">سطح‌ها</string>
     <string name="home_part_number">بخش %1$d</string>
+    <string name="home_level_label">سطح %1$s</string>
+    <string name="level_a1">A1</string>
+    <string name="level_a2">A2</string>
+    <string name="level_b1">B1</string>
+    <string name="level_b2">B2</string>
+    <string name="level_c1">C1</string>
+    <string name="level_c2">C2</string>
+    <string name="level_slang">اسلنگ</string>
+    <string name="level_intimate">صمیمی</string>
     <string name="home_part_summary">%1$d کارت · %2$d دیده‌شده</string>
     <string name="home_part_locked_desc">قفل است. بخش قبلی را کامل کنید و کوییز آن را پاس کنید تا باز شود.</string>
     <string name="home_part_open_desc">باز و آماده‌ی مطالعه.</string>
@@ -70,8 +79,9 @@
     <string name="study_section_note">یادداشت</string>
     <string name="study_finished_title">بخش تمام شد</string>
     <string name="study_finished_body">همه‌ی کارت‌های این بخش را مرور کردید. برای باز شدن بخش بعد، کوییز را بدهید.</string>
-    <string name="study_start_quiz">شروع کوییز</string>
-    <string name="study_back_to_parts">بازگشت به بخش‌ها</string>
+    <string name="study_start_quiz">تمرین ۱۰سؤالی</string>
+    <string name="study_start_final_exam">آزمون نهایی ۳۰سؤالی</string>
+    <string name="study_back_to_parts">بازگشت به سطح‌ها</string>
 
     <!-- دکمه‌های امتیاز -->
     <string name="rating_again">دوباره</string>
@@ -103,12 +113,13 @@
     <string name="quiz_result_title">نتیجه‌ی کوییز</string>
     <string name="quiz_result_score">%1$d از %2$d درست</string>
     <string name="quiz_result_percent">%1$d%%</string>
-    <string name="quiz_result_passed">آفرین. بخش بعد باز شد.</string>
-    <string name="quiz_result_not_passed">برای باز شدن بخش بعد به %1$d%% نیاز دارید. هر چند بار که بخواهید می‌توانید دوباره تلاش کنید.</string>
-    <string name="quiz_result_next_part">رفتن به بخش بعد</string>
+    <string name="quiz_result_passed">آفرین. سطح بعد باز شد.</string>
+    <string name="quiz_result_not_passed">برای باز شدن سطح بعد باید دست‌کم %1$d پاسخ از ۳۰ پاسخ درست باشد. تعداد تلاش‌ها نامحدود است.</string>
+    <string name="quiz_practice_complete">تمرین ۱۰سؤالی تمام شد؛ نتیجه‌ی تمرین هیچ سطحی را باز نمی‌کند.</string>
+    <string name="quiz_result_next_part">رفتن به سطح بعد</string>
     <string name="quiz_result_retry">تلاش مجدد کوییز</string>
-    <string name="quiz_result_back">بازگشت به بخش‌ها</string>
-    <string name="quiz_result_last_part">این آخرین بخش این دسته است.</string>
+    <string name="quiz_result_back">بازگشت به سطح‌ها</string>
+    <string name="quiz_result_last_part">این آخرین سطح دوره است.</string>
 
     <!-- مرور -->
     <string name="review_title">مرور</string>
@@ -153,8 +164,7 @@
     <string name="settings_daily_goal">هدف روزانه</string>
     <string name="settings_daily_goal_desc">تعداد کارت برای مرور در هر روز.</string>
     <string name="settings_tts_speed">سرعت خواندن</string>
-    <string name="settings_unlock_all">باز کردن همه‌ی بخش‌ها</string>
-    <string name="settings_unlock_all_desc">نادیده گرفتن شرط کوییز و باز شدن همه‌ی بخش‌های همه‌ی دسته‌ها.</string>
+    <string name="settings_tts_speed_desc">برای شنیدن آهسته‌تر، ۲۵٪ یا ۵۰٪ را بزنید. سرعت هر دو کارت مطالعه و مرور را تغییر می‌دهد.</string>
     <string name="settings_section_online">قابلیت‌های آنلاین</string>
     <string name="settings_catalog_url">نشانی کاتالوگ</string>
     <string name="settings_catalog_url_desc">نشانی HTTPS فایل کاتالوگ.</string>
@@ -195,7 +205,7 @@
     <string name="import_no_cards">هیچ جمله‌ی قابل‌استفاده‌ای در این فایل پیدا نشد.</string>
     <string name="import_machine_translated">ترجمه‌ی ماشینی</string>
     <string name="import_translate_cta">ترجمه‌ی فارسیِ جامانده با ML Kit</string>
-    <string name="import_translate_consent">ترجمه روی دستگاه شما انجام می‌شود. مدل زبانی مربوط (حدود ۳۰ مگابایت) یک بار و فقط وقتی خودتان بخواهید دانلود می‌شود.</string>
+    <string name="import_translate_consent">جمله‌های دقیقِ موجود در کاتالوگ با ترجمهٔ آماده پر می‌شوند؛ باقی جمله‌ها فقط با زدن این دکمه و با ML Kit ترجمه می‌شوند. مدل (حدود ۳۰ مگابایت) فقط با اجازهٔ شما دانلود می‌شود.</string>
     <string name="import_translate_running">در حال ترجمه…</string>
     <string name="import_translate_done">%1$d کارت ترجمه شد</string>
     <string name="import_translate_failed">ترجمه کامل نشد.</string>
@@ -212,6 +222,7 @@
     <string name="catalog_downloading">در حال دانلود…</string>
     <string name="catalog_loading">در حال بارگیری کاتالوگ…</string>
     <string name="catalog_offline_note">این نسخه دسترسی شبکه ندارد. قابلیت‌های آنلاین فقط در نسخه‌ی آنلاین هست.</string>
+    <string name="catalog_bundled_note">این دسته‌ها همراه برنامه هستند و بدون اینترنت هم نصب می‌شوند.</string>
 
     <!-- TTS -->
     <string name="tts_unavailable">صدای انگلیسی روی این دستگاه نصب نیست.</string>
@@ -226,16 +237,15 @@
     <!-- درباره -->
     <string name="about_title">درباره</string>
     <string name="about_app_section">درباره‌ی این برنامه</string>
-    <string name="about_body">فلش‌لکس فارسی انگلیسی را با فلش‌کارت جمله‌به‌جمله، کوییز و تکرار فاصله‌دار آموزش می‌دهد. دسته‌ی اصلی از جمله‌های آزاد تاتوئبا ساخته شده که با ترجمه‌های انسانی جفت شده‌اند.</string>
+    <string name="about_body">LexiFlash زبان انگلیسی را با فلش‌کارت‌های جمله‌ای، آزمون و مرور فاصله‌دار آموزش می‌دهد.</string>
     <string name="about_disclaimer">هیچ وابستگی به TED، اینتراستلار یا هیچ دارنده‌ی حقوق دیگری وجود ندارد. Not affiliated with TED, Interstellar or any rights holder.</string>
-    <string name="about_data_section">داده‌ها و اعتبار</string>
-    <string name="about_tatoeba">تاتوئبا</string>
-    <string name="about_tatoeba_body">جمله‌های نمونه از تاتوئبا (https://tatoeba.org) هستند و زیر مجوز CC BY 2.0 FR و بخشی از پیکره زیر CC0 1.0 استفاده شده‌اند. ترجمه‌ها را داوطلبان تاتوئبا نوشته‌اند.</string>
+    <string name="about_data_section">محتوای آموزشی</string>
+    <string name="about_tatoeba">محتوای اختصاصی LexiFlash</string>
+    <string name="about_tatoeba_body">محتوای اختصاصی LexiFlash در ۱۶ موضوع و هشت سطح، با پروانه‌ی Apache-2.0 منتشر شده است.</string>
     <string name="about_licenses_section">مجوزهای متن‌باز</string>
     <string name="about_licenses_body">این برنامه زیر مجوز Apache License 2.0 منتشر شده است. از AndroidX، Jetpack Compose، Room، Kotlin، kotlinx.coroutines و DataStore استفاده می‌کند که همه زیر Apache License 2.0 هستند. نسخه‌ی آنلاین از ML Kit گوگل زیر شرایط سرویس APIهای گوگل استفاده می‌کند.</string>
     <string name="about_privacy">حریم خصوصی</string>
     <string name="about_privacy_body">بدون تحلیل‌گر، بدون تبلیغ و بدون ردیاب. داده‌های مطالعه از دستگاه شما بیرون نمی‌رود. نسخه‌ی آفلاین هیچ مجوز شبکه‌ای ندارد.</string>
-    <string name="about_open_tatoeba">باز کردن tatoeba.org</string>
     <string name="crash_report_open">نمایش گزارش آخرین خطا</string>
     <string name="crash_report_title">گزارش آخرین خطا</string>
     <string name="crash_report_empty">خطایی ثبت نشده است.</string>

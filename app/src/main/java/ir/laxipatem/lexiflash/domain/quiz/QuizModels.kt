@@ -53,5 +53,7 @@ data class QuizCard(
     val ipa: String?,
     val vocab: List<String>,
     /** True when the card has no human translation yet. */
-    val translatePending: Boolean
+    val translatePending: Boolean,
+    val topicId: String? = null,
+    val difficulty: Double? = null
 )

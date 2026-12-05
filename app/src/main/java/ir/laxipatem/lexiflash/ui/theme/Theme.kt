@@ -28,8 +28,8 @@ private val LightColors = lightColorScheme(
     onSecondary = Color.White,
     secondaryContainer = BrandColors.SurfaceRaisedLight,
     onSecondaryContainer = BrandColors.InkLight,
-    // tertiary is used for label-sized text (for example the machine-translation
-    // tag), so it takes the darker clay that clears 4.5:1 on the sand background.
+    // Tertiary is also used for compact keyword labels, so the light palette
+    // uses a dark accent that clears 4.5:1 on sand-colored surfaces.
     tertiary = BrandColors.AccentInk,
     onTertiary = Color.White,
     tertiaryContainer = BrandColors.AccentContainerLight,
@@ -56,31 +56,31 @@ private val LightColors = lightColorScheme(
 
 /** Dark palette. Surfaces are low-chroma so long study sessions stay comfortable. */
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFFE8A659),
-    onPrimary = Color(0xFF3D2102),
+    primary = Color(0xFFFFD070),
+    onPrimary = Color(0xFF352300),
     primaryContainer = BrandColors.PrimaryContainerDark,
-    onPrimaryContainer = Color(0xFFFBEAD2),
-    secondary = BrandColors.MutedDark,
-    onSecondary = Color(0xFF1A1310),
-    secondaryContainer = BrandColors.SurfaceRaisedDark,
-    onSecondaryContainer = Color(0xFFF2E6D8),
-    tertiary = Color(0xFFE9A392),
-    onTertiary = Color(0xFF4A1F16),
+    onPrimaryContainer = Color(0xFFFFF1CA),
+    secondary = Color(0xFFE6B94F),
+    onSecondary = Color(0xFF332100),
+    secondaryContainer = Color(0xFF2C2414),
+    onSecondaryContainer = Color(0xFFF9EED4),
+    tertiary = Color(0xFFE9A941),
+    onTertiary = Color(0xFF332100),
     tertiaryContainer = BrandColors.AccentContainerDark,
-    onTertiaryContainer = Color(0xFFFAE3DC),
+    onTertiaryContainer = Color(0xFFFFE8B5),
     background = BrandColors.BackgroundDark,
     onBackground = BrandColors.InkDark,
     surface = BrandColors.SurfaceDark,
     onSurface = BrandColors.InkDark,
     surfaceVariant = BrandColors.SurfaceRaisedDark,
     onSurfaceVariant = BrandColors.MutedDark,
-    surfaceContainer = BrandColors.SurfaceRaisedDark,
-    surfaceContainerHigh = BrandColors.SurfaceRaisedDark,
-    surfaceContainerHighest = Color(0xFF3A2A20),
+    surfaceContainer = Color(0xFF1B1912),
+    surfaceContainerHigh = Color(0xFF211C12),
+    surfaceContainerHighest = BrandColors.SurfaceRaisedDark,
     surfaceContainerLow = BrandColors.SurfaceDark,
     surfaceContainerLowest = BrandColors.BackgroundDark,
-    outline = Color(0xFF5C4736),
-    outlineVariant = Color(0xFF3A2A20),
+    outline = Color(0xFF8C774D),
+    outlineVariant = Color(0xFF51442B),
     error = BrandColors.ErrorDark,
     onError = BrandColors.OnErrorDark,
     errorContainer = Color(0xFF8C1D18),
@@ -107,8 +107,8 @@ private fun shouldUseDarkTheme(themeMode: ThemeMode): Boolean {
 
 @Composable
 fun LexiFlashTheme(
-    themeMode: ThemeMode = ThemeMode.SYSTEM,
-    dynamicColor: Boolean = true,
+    themeMode: ThemeMode = ThemeMode.LIGHT,
+    dynamicColor: Boolean = false,
     language: AppLanguage = AppLanguage.PERSIAN,
     content: @Composable () -> Unit
 ) {

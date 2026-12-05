@@ -64,7 +64,7 @@ class TtsController(private val context: Context) {
         }
     }
 
-    /** Sets the speaking rate; values are clamped to the supported 0.5x..1.5x. */
+    /** Sets the speaking rate; values are clamped to the supported 0.25x..1.5x. */
     fun setSpeed(newSpeed: Float) {
         speed = newSpeed.coerceIn(MIN_SPEED, MAX_SPEED)
         engine?.setSpeechRate(speed)
@@ -118,7 +118,7 @@ class TtsController(private val context: Context) {
     }
 
     companion object {
-        const val MIN_SPEED = 0.5f
+        const val MIN_SPEED = 0.25f
         const val MAX_SPEED = 1.5f
     }
 }

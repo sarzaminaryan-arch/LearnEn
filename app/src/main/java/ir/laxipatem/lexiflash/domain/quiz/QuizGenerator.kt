@@ -1,6 +1,7 @@
 package ir.laxipatem.lexiflash.domain.quiz
 
 import kotlin.math.abs
+import kotlin.math.ln
 import kotlin.random.Random
 
 /**
@@ -18,8 +19,8 @@ import kotlin.random.Random
  */
 class QuizGenerator(
     private val minQuestions: Int = 5,
-    private val maxQuestions: Int = 7,
-    private val targetQuestions: Int = 6,
+    private val maxQuestions: Int = 30,
+    private val targetQuestions: Int = 10,
     private val maxOptions: Int = 4
 ) {
 
@@ -47,16 +48,54 @@ class QuizGenerator(
         partCards: List<QuizCard>,
         otherCards: List<QuizCard> = emptyList(),
         seed: Long = 0L,
-        questionCount: Int = targetQuestions
+        questionCount: Int = targetQuestions,
+        requiredTopicIds: Set<String> = emptySet(),
+        difficultyWeighted: Boolean = false
     ): Quiz {
         val random = Random(seed)
         val wanted = questionCount.coerceIn(minQuestions, maxQuestions)
+        require(requiredTopicIds.size <= wanted) { "Question count is too small to cover every required topic." }
         val usable = partCards.filter { it.english.isNotBlank() }
+        val missingTopics = requiredTopicIds - usable.mapNotNull { it.topicId }.toSet()
+        require(missingTopics.isEmpty()) { "No usable cards for required topics: ${missingTopics.sorted()}" }
         if (usable.isEmpty()) return Quiz(deckId, partIndex, emptyList())
 
-        val pool = usable.shuffled(random)
+        // Put one candidate from every required topic first. This guarantees topic
+        // coverage in a final exam as long as the deck contains usable translations.
+        val representatives = requiredTopicIds.sorted().mapNotNull { topicId ->
+            usable.filter { it.topicId == topicId }.shuffled(random).firstOrNull()
+        }
+        val representativeIds = representatives.mapTo(HashSet()) { it.id }
+        val remaining = usable.filterNot { it.id in representativeIds }
+        val orderedRemainder = if (difficultyWeighted) {
+            weightedOrder(remaining, random)
+        } else {
+            remaining.shuffled(random)
+        }
+        val pool = representatives + orderedRemainder
         val questions = ArrayList<QuizQuestion>(wanted)
         val usedCardIds = HashSet<String>()
+
+        // Build a valid question from each required topic before filling the
+        // remaining slots, retrying alternate cards if one cannot form options.
+        for (topicId in requiredTopicIds.sorted()) {
+            val topicQuestion = usable
+                .filter { it.topicId == topicId && it.id !in usedCardIds }
+                .shuffled(random)
+                .asSequence()
+                .mapNotNull { card ->
+                    val question = buildMeaning(card, pool, otherCards, random)
+                        ?: buildReverse(card, pool, otherCards, random)
+                        ?: buildCloze(card, usable, otherCards, random)
+                    if (question != null) usedCardIds += card.id
+                    question
+                }
+                .firstOrNull()
+            if (topicQuestion != null) questions += topicQuestion
+        }
+        if (questions.size < requiredTopicIds.size) {
+            throw IllegalStateException("Could not create at least one valid question per required topic.")
+        }
 
         for (card in pool) {
             if (questions.size >= wanted) break
@@ -89,6 +128,19 @@ class QuizGenerator(
 
         return Quiz(deckId, partIndex, questions)
     }
+
+    /** Weighted sampling without replacement, used for practice to favor harder cards. */
+    private fun weightedOrder(cards: List<QuizCard>, random: Random): List<QuizCard> = cards
+        .map { card ->
+            val lexicalDifficulty = ((card.english.trim().split(Regex("\\s+")).size - 4) / 18.0)
+                .coerceIn(0.0, 1.0)
+            val difficulty = (card.difficulty ?: lexicalDifficulty).coerceIn(0.0, 1.0)
+            val weight = 1.0 + 3.0 * difficulty
+            val draw = random.nextDouble().coerceAtLeast(1e-12)
+            card to (-ln(draw) / weight)
+        }
+        .sortedBy { it.second }
+        .map { it.first }
 
     /** Picks a question kind that the card can actually support. */
     private fun kindFor(card: QuizCard, random: Random): QuizKind {

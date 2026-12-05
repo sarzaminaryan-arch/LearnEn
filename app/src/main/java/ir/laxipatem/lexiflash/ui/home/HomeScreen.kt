@@ -1,5 +1,6 @@
 package ir.laxipatem.lexiflash.ui.home
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import ir.laxipatem.lexiflash.AppContainer
+import ir.laxipatem.lexiflash.data.repo.ThemeMode
 import ir.laxipatem.lexiflash.R
 import ir.laxipatem.lexiflash.domain.unlock.UnlockPolicy
 import ir.laxipatem.lexiflash.ui.common.ErrorState
@@ -49,6 +51,7 @@ import ir.laxipatem.lexiflash.ui.common.Formatters
 import ir.laxipatem.lexiflash.ui.common.LoadingState
 import ir.laxipatem.lexiflash.ui.common.RaisedCard
 import ir.laxipatem.lexiflash.ui.common.ViewModelFactories
+import ir.laxipatem.lexiflash.ui.theme.CourseLevelColors
 
 /**
  * Home screen: the deck list, the parts of the selected deck and the import and
@@ -68,6 +71,11 @@ fun HomeScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val onlineAvailable = container.onlineFeatures.isAvailable
+    val darkPalette = when (settings.themeMode) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
 
     Scaffold(
         topBar = {
@@ -130,6 +138,7 @@ fun HomeScreen(
                         PartsGrid(
                             parts = state.parts,
                             usePersianDigits = settings.persianDigits,
+                            isDarkTheme = darkPalette,
                             onOpenPart = { partIndex ->
                                 state.selectedDeckId?.let { deckId -> onOpenPart(deckId, partIndex) }
                             }
@@ -254,6 +263,7 @@ private fun DeckCard(
 private fun PartsGrid(
     parts: List<PartUiModel>,
     usePersianDigits: Boolean,
+    isDarkTheme: Boolean,
     onOpenPart: (Int) -> Unit
 ) {
     val rows = remember(parts) { parts.chunked(PART_COLUMNS) }
@@ -271,6 +281,7 @@ private fun PartsGrid(
                         PartTile(
                             part = part,
                             usePersianDigits = usePersianDigits,
+                            isDarkTheme = isDarkTheme,
                             onClick = {
                                 if (part.access != UnlockPolicy.PartAccess.LOCKED) {
                                     onOpenPart(part.index)
@@ -297,10 +308,23 @@ private const val PART_COLUMNS = 3
 private fun PartTile(
     part: PartUiModel,
     usePersianDigits: Boolean,
+    isDarkTheme: Boolean,
     onClick: () -> Unit
 ) {
     val locked = part.access == UnlockPolicy.PartAccess.LOCKED
     val completed = part.access == UnlockPolicy.PartAccess.COMPLETED
+    val levelAccent = CourseLevelColors.accent(part.index, isDarkTheme)
+    val levelName = when (part.index) {
+        1 -> stringResource(R.string.level_a1)
+        2 -> stringResource(R.string.level_a2)
+        3 -> stringResource(R.string.level_b1)
+        4 -> stringResource(R.string.level_b2)
+        5 -> stringResource(R.string.level_c1)
+        6 -> stringResource(R.string.level_c2)
+        7 -> stringResource(R.string.level_slang)
+        8 -> stringResource(R.string.level_intimate)
+        else -> null
+    }
     val stateDescription = when (part.access) {
         UnlockPolicy.PartAccess.LOCKED -> stringResource(R.string.home_part_locked_desc)
         UnlockPolicy.PartAccess.OPEN -> stringResource(R.string.home_part_open_desc)
@@ -314,7 +338,8 @@ private fun PartTile(
 
     // stringResource is @Composable and SemanticsPropertyReceiver is not, so the
     // label has to be resolved before the semantics block runs.
-    val partLabel = stringResource(R.string.home_part_number, part.index)
+    val partLabel = levelName?.let { stringResource(R.string.home_level_label, it) }
+        ?: stringResource(R.string.home_part_number, part.index)
     val tileDescription = "$partLabel. $stateDescription"
 
     // A locked tile keeps its depth but not its press: it still looks like a
@@ -333,11 +358,7 @@ private fun PartTile(
             completed -> MaterialTheme.colorScheme.tertiaryContainer
             else -> MaterialTheme.colorScheme.primaryContainer
         },
-        edgeColor = when {
-            locked -> MaterialTheme.colorScheme.surfaceContainerHighest
-            completed -> MaterialTheme.colorScheme.tertiary
-            else -> MaterialTheme.colorScheme.primary
-        },
+        edgeColor = if (locked) MaterialTheme.colorScheme.surfaceContainerHighest else levelAccent,
         contentPadding = PaddingValues(12.dp)
     ) {
         Column(
@@ -353,15 +374,13 @@ private fun PartTile(
                 },
                 contentDescription = stateLabel,
                 modifier = Modifier.size(20.dp),
-                tint = when {
-                    locked -> MaterialTheme.colorScheme.onSurfaceVariant
-                    completed -> MaterialTheme.colorScheme.onTertiaryContainer
-                    else -> MaterialTheme.colorScheme.primary
-                }
+                tint = if (locked) MaterialTheme.colorScheme.onSurfaceVariant else levelAccent
             )
             Text(
-                text = stringResource(R.string.home_part_number, part.index),
+                text = levelName?.let { stringResource(R.string.home_level_label, it) }
+                    ?: stringResource(R.string.home_part_number, part.index),
                 style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
             Text(
@@ -373,7 +392,8 @@ private fun PartTile(
             )
             LinearProgressIndicator(
                 progress = { part.completionRatio },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                color = if (locked) MaterialTheme.colorScheme.primary else levelAccent
             )
         }
     }

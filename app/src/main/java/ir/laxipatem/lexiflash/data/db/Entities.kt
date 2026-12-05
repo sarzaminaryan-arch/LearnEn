@@ -1,5 +1,6 @@
 package ir.laxipatem.lexiflash.data.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -49,6 +50,7 @@ data class CardEntity(
     val english: String,
     val persian: String?,
     val ipa: String?,
+    val topicId: String? = null,
     /** Serialised `[{word, meaning?}]` written with the in-repo JSON writer. */
     val vocabJson: String,
     val note: String?,
@@ -129,5 +131,6 @@ data class QuizResultEntity(
     val partIndex: Int,
     val score: Int,
     val total: Int,
-    val takenAt: Long
+    val takenAt: Long,
+    @ColumnInfo(defaultValue = "0") val isFinalExam: Boolean = false
 )

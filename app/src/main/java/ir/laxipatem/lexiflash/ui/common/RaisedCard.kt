@@ -35,10 +35,10 @@ import androidx.compose.ui.unit.dp
  */
 object Depth {
     /** How far the bottom edge sits below the face. */
-    val edge: Dp = 4.dp
+    val edge: Dp = 5.dp
 
     /** How far the whole card floats above the page. */
-    val lift: Dp = 6.dp
+    val lift: Dp = 9.dp
 
     val corner: Dp = 18.dp
 
@@ -81,8 +81,8 @@ fun RaisedCard(
             .shadow(
                 elevation = if (isPressed) 2.dp else Depth.lift,
                 shape = shape,
-                ambientColor = shadowColor.copy(alpha = 0.30f),
-                spotColor = shadowColor.copy(alpha = 0.45f)
+                ambientColor = shadowColor.copy(alpha = 0.40f),
+                spotColor = shadowColor.copy(alpha = 0.60f)
             )
             .clip(shape)
             .background(if (enabled) edgeColor else edgeColor.copy(alpha = 0.5f))
