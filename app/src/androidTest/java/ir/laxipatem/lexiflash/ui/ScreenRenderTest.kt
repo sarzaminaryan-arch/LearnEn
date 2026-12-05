@@ -80,9 +80,14 @@ class ScreenRenderTest {
     @Test
     fun bundledCatalog_isAvailableOfflineAndProvidesPreparedTranslations() {
         val catalog = container.bundledCatalog
-        assertEquals(8, catalog.entries().size)
-        assertEquals("ممکن است منو را ببینم؟", catalog.translationFor("may I see the menu"))
-        assert(catalog.deck("at-a-cafe").isSuccess)
+        val entries = catalog.entries()
+        assertEquals(1, entries.size)
+        assertEquals("lexiflash-course", entries.single().id)
+        assertEquals(
+            "می\u200cشه لطفاً منو را ببینم؟",
+            catalog.translationFor("Can I see the menu, please")
+        )
+        assert(catalog.deck("lexiflash-course").isSuccess)
     }
 
     /** The shipped catalogue URL has to be one the fetcher will accept. */
