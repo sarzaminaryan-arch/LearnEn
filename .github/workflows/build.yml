@@ -69,6 +69,29 @@ jobs:
       - name: Unit tests
         run: gradle ":app:test${{ matrix.flavor == 'offline' && 'Offline' || 'Online' }}DebugUnitTest" --stacktrace
 
+      - name: Surface unit-test failure details
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          files = glob.glob('app/build/test-results/**/*.xml', recursive=True)
+          failures = 0
+          for path in files:
+              try:
+                  root = ET.parse(path).getroot()
+              except ET.ParseError:
+                  continue
+              for case in root.iter('testcase'):
+                  for failure in list(case):
+                      if failure.tag not in ('failure', 'error'):
+                          continue
+                      failures += 1
+                      message = (failure.get('message') or failure.text or '').replace('%', '%25').replace('\\r', '').replace('\\n', ' ')
+                      print(f"::error::[unit-test {case.get('classname')}.{case.get('name')}] {message}")
+          if not failures:
+              print('::error::Unit tests failed; no JUnit failure XML was found.')
+          PY
+
       - name: Verify offline Debug manifest has no network or storage permissions
         if: matrix.flavor == 'offline'
         run: |
@@ -164,6 +187,29 @@ jobs:
 
       - name: Unit tests
         run: gradle ":app:test${{ matrix.flavor == 'offline' && 'Offline' || 'Online' }}ReleaseUnitTest" --stacktrace
+
+      - name: Surface unit-test failure details
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          files = glob.glob('app/build/test-results/**/*.xml', recursive=True)
+          failures = 0
+          for path in files:
+              try:
+                  root = ET.parse(path).getroot()
+              except ET.ParseError:
+                  continue
+              for case in root.iter('testcase'):
+                  for failure in list(case):
+                      if failure.tag not in ('failure', 'error'):
+                          continue
+                      failures += 1
+                      message = (failure.get('message') or failure.text or '').replace('%', '%25').replace('\\r', '').replace('\\n', ' ')
+                      print(f"::error::[unit-test {case.get('classname')}.{case.get('name')}] {message}")
+          if not failures:
+              print('::error::Unit tests failed; no JUnit failure XML was found.')
+          PY
 
       - name: Verify offline Release manifest has no network or storage permissions
         if: matrix.flavor == 'offline'
